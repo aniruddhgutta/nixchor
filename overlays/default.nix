@@ -13,5 +13,5 @@ inputs: [
   inputs.davinci.overlays.default
 
   # adds chimerautils
-  inputs.chimerautils.overlays.default
+  # inputs.chimerautils.overlays.default
 ]

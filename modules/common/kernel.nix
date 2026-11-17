@@ -12,6 +12,9 @@
   boot = {
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
     kernelParams = [
+      # limit log level
+      "loglevel=3"
+
       # console color palette (mystbloom)
       "vt.default_red=20,163,154,209,159,205,138,199,61,184,168,216,184,210,160,238"
       "vt.default_grn=20,105,170,190,138,162,156,201,55,134,184,197,164,174,180,238"
