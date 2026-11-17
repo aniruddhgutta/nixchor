@@ -6,6 +6,7 @@
 {
   environment.systemPackages = with pkgs; [
     # cli
+    usque
     android-tools
 
     # dev
@@ -18,10 +19,10 @@
     neovim
 
     # creative
-    gimp
     ffmpeg-headless
-    obs-studio
-    davinci-resolve-studio
+    # gimp
+    # obs-studio
+    # davinci-resolve-studio
 
     # misc apps
     helium
