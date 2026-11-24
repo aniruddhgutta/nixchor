@@ -43,7 +43,7 @@
       "xe.force_probe=7d51"
 
       # enable psr
-      "xe.enable_psr=2"
+      "xe.enable_psr=1"
     ];
   };
 
