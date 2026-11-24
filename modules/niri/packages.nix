@@ -28,10 +28,11 @@
     playerctl
     wl-screenrec
     slurp
+    pulseaudio
 
     # nautilus
     nautilus
-    sushi
+    # sushi
     ffmpegthumbnailer
     libheif.out
     xdg-utils
