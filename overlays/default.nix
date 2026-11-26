@@ -9,6 +9,9 @@ inputs: [
   # adds pkgs.helium to systemPackages (from helium-nix)
   inputs.helium.overlays.default
 
+  # adds pkgs.finix-plymouth to systemPackages (from finix-plymouth)
+  inputs.finix-plymouth.overlays.default
+
   # adds davinci-resolve to systemPackages (from resolve)
   inputs.davinci.overlays.default
 

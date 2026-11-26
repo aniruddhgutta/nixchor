@@ -49,6 +49,21 @@
         "type": "github"
       }
     },
+    "finix-plymouth": {
+      "locked": {
+        "lastModified": 1795686186,
+        "narHash": "sha256-CZFPpr6u89Ci5riccPMDKDagB1mbIQdPe1IpDz/pglU=",
+        "owner": "aniruddhgutta",
+        "repo": "finix-plymouth",
+        "rev": "9885134a50a7b440f02c5cdd9cdbb5942ec571c5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "aniruddhgutta",
+        "repo": "finix-plymouth",
+        "type": "github"
+      }
+    },
     "helium": {
       "inputs": {
         "nixpkgs": [
@@ -106,6 +121,7 @@
         "community-modules": "community-modules",
         "davinci": "davinci",
         "finix": "finix",
+        "finix-plymouth": "finix-plymouth",
         "helium": "helium",
         "nixpkgs": "nixpkgs_2"
       }

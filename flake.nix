@@ -9,6 +9,9 @@
     finix.url = "github:finix-community/finix";
     community-modules.url = "github:aniruddhgutta/community-modules/intel-lpmd";
 
+    # macos inspired plymouth theme
+    finix-plymouth.url = "github:aniruddhgutta/finix-plymouth";
+
     # flake for helium (uses upstream's .deb releases)
     helium = {
       url = "github:aniruddhgutta/helium-nix";
