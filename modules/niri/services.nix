@@ -53,6 +53,18 @@
         type = "process";
         command = "${pkgs.waybar}/bin/waybar";
       };
+
+      # custom service for volume osd
+      mon-vol = {
+        type = "process";
+        command = "/home/vye/.local/scripts/mon-vol";
+        waits-for = [
+          "pipewire-pulse"
+          "wireplumber"
+        ];
+        restart = true;
+        log-type = "buffer";
+      };
     };
 
   };
