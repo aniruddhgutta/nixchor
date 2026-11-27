@@ -71,11 +71,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795301529,
-        "narHash": "sha256-rYWB7+OViAksqOzepECSTQHwDUceWzX3tsL+Hgb+vF4=",
+        "lastModified": 1795726932,
+        "narHash": "sha256-YdgWDFe5f0lPXZk2DNb/vjQDTX5YKpmBgC0gyLSGPnU=",
         "owner": "aniruddhgutta",
         "repo": "helium-nix",
-        "rev": "fc5eda1125dbed8bc99426bc92a70369490d7b34",
+        "rev": "ef18721f019411bdbb73ec7eed5b8965be00f657",
         "type": "github"
       },
       "original": {
