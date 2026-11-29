@@ -40,8 +40,7 @@
     impala
 
     # text editor
-    steelix
-    steel
+    helix
     nixd
     nixfmt
     shfmt
