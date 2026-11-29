@@ -12,6 +12,12 @@
     # macos inspired plymouth theme
     finix-plymouth.url = "github:aniruddhgutta/finix-plymouth";
 
+    # custom helix fork
+    helix-fork = {
+      url = "github:aniruddhgutta/helix/custom";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # flake for helium (uses upstream's .deb releases)
     helium = {
       url = "github:aniruddhgutta/helium-nix";

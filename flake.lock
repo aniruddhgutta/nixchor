@@ -84,6 +84,27 @@
         "type": "github"
       }
     },
+    "helix-fork": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795973666,
+        "narHash": "sha256-b5CGJf1ZYwg0nUCP+LbxzES28Di+F/bZ7vK/i7AlUwY=",
+        "owner": "aniruddhgutta",
+        "repo": "helix",
+        "rev": "0abbfbb04c306cc7e5b46cd1b2d5358b1138a3a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "aniruddhgutta",
+        "ref": "custom",
+        "repo": "helix",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1793914277,
@@ -123,6 +144,7 @@
         "finix": "finix",
         "finix-plymouth": "finix-plymouth",
         "helium": "helium",
+        "helix-fork": "helix-fork",
         "nixpkgs": "nixpkgs_2"
       }
     }

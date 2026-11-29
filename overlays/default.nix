@@ -9,6 +9,9 @@ inputs: [
   # adds pkgs.helium to systemPackages (from helium-nix)
   inputs.helium.overlays.default
 
+  # replaces helix with custom fork (from helix-fork)
+  inputs.helix-fork.overlays.default
+
   # adds pkgs.finix-plymouth to systemPackages (from finix-plymouth)
   inputs.finix-plymouth.overlays.default
 
