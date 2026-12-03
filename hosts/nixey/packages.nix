@@ -25,8 +25,8 @@
     # creative
     ffmpeg-headless
     # gimp
-    # obs-studio
-    # davinci-resolve-studio
+    obs-studio
+    davinci-resolve-studio
 
     # misc apps
     helium
