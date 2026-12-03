@@ -32,6 +32,12 @@
 
     # flake for davinci-resolve-studio (definitely paid)
     davinci.url = "github:aniruddhgutta/davinci-nix";
+
+    # flake for photocraft (slop > adobe)
+    photocraft = {
+      url = "github:nolight132/photocraft-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
