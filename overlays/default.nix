@@ -6,6 +6,7 @@ inputs: [
   (import ./intel-lpmd-arrowlake-h.nix)
 
   # adds packages from overlays to systemPackages
+  inputs.nix-index-database.overlays.nix-index
   inputs.helium.overlays.default
   inputs.finix-plymouth.overlays.default
   inputs.davinci.overlays.default

@@ -21,6 +21,7 @@
     eza
     fzf
     jq
+    comma-with-db
 
     # yazi
     yazi

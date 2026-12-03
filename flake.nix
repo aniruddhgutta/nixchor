@@ -5,6 +5,12 @@
     # nixpkgs (unstable)
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
+    # nix-index databases
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # finix-related inputs
     finix.url = "github:finix-community/finix";
     community-modules.url = "github:aniruddhgutta/community-modules/intel-lpmd";
@@ -18,22 +24,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # flake for helium (uses upstream's .deb releases)
+    # helium (uses upstream's .deb releases)
     helium = {
       url = "github:aniruddhgutta/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # flake for chimerautils
+    # chimerautils (wip)
     # chimerautils = {
     #   url = "github:aniruddhgutta/chimerautils-nix";
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
 
-    # flake for davinci-resolve-studio (definitely paid)
+    # davinci-resolve-studio (definitely paid)
     davinci.url = "github:aniruddhgutta/davinci-nix";
 
-    # flake for photocraft (slop > adobe)
+    # photocraft (slop > adobe)
     photocraft = {
       url = "github:nolight132/photocraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
