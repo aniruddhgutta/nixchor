@@ -78,8 +78,8 @@
             }
 
             # default modules
-            ./modules/common
-            ./hosts/${hostname}
+            ./shared/base
+            ./${hostname}
           ]
           ++ extraModules;
         };
@@ -90,9 +90,9 @@
         nixey = mkHost {
           hostname = "nixey";
           extraModules = [
-            ./modules/niri
-            ./modules/flatpak.nix
-            # ./modules/gaming.nix
+            ./shared/petrichor
+            ./shared/flatpak.nix
+            ./shared/usque.nix
           ];
         };
 
@@ -100,10 +100,11 @@
         misato = mkHost {
           hostname = "misato";
           extraModules = [
-            ./modules/homelab
+            ./shared/homelab
           ];
         };
 
+        # unused - plymouth, kakoune, gaming
       };
     };
 

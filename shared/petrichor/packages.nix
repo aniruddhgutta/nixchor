@@ -30,13 +30,6 @@
     slurp
     pulseaudio
 
-    # nautilus
-    nautilus
-    # sushi
-    ffmpegthumbnailer
-    libheif.out
-    xdg-utils
-
     # theming
     adwaita-icon-theme
     bibata-cursors

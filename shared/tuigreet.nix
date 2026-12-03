@@ -4,8 +4,7 @@
 }:
 
 {
-  imports = with modules; [ tuigreet ];
-  # note: tuigreet imports greetd
+  imports = [ modules.tuigreet ];
 
   # configure tuigreet
   programs.tuigreet = {

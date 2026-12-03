@@ -16,10 +16,10 @@
   # enable microcode updates
   hardware.cpu.amd.updateMicrocode = true;
 
-  # enable dhcpcd
-  services.dhcpcd.enable = true;
-
   services = {
+    # enable dhcpcd
+    dhcpcd.enable = true;
+
     # enable earlyoom
     earlyoom = {
       enable = true;

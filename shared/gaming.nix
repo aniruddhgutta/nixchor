@@ -8,19 +8,17 @@
 }:
 
 {
-  imports = with community; [
+  imports = [ modules.gamemode ]
+  ++ (with community; [
     steam
     gamescope
-  ]
-  ++ (with modules; [ gamemode ]);
+  ]);
 
   programs = {
     # enable steam with proton-ge
     steam = {
       enable = true;
-      extraCompatPackages = with pkgs; [
-        proton-ge-bin
-      ];
+      extraCompatPackages = [ pkgs.proton-ge-bin ];
     };
 
     # enable gamemode

@@ -14,8 +14,8 @@ the original idea of user friendly, functional and clean dotfiles.
 - `petrichor` will still remain installable by (WIP) setup scripts.
 
 > [!NOTE]
-> looking for a vanilla `nixos` configuration? check out [nixos](../nixos),
-> but please don't use it, it's not maintained anymore.
+> looking for a vanilla `nixos` configuration? check out the
+[nixos branch](../nixos), but please don't use it, it's not maintained anymore.
 
 ---
 
