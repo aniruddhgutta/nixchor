@@ -1,5 +1,25 @@
 {
   "nodes": {
+    "cedarlogic": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796809795,
+        "narHash": "sha256-B3y3LE2MU7JH5ThZrt3NabS/zp6j0q++RNupybJ/5ks=",
+        "owner": "aniruddhgutta",
+        "repo": "CedarLogic",
+        "rev": "3c3cfae5f9afa731e5fb267afc15aada934f4bdc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "aniruddhgutta",
+        "repo": "CedarLogic",
+        "type": "github"
+      }
+    },
     "community-modules": {
       "locked": {
         "lastModified": 1794198189,
@@ -179,6 +199,7 @@
     },
     "root": {
       "inputs": {
+        "cedarlogic": "cedarlogic",
         "community-modules": "community-modules",
         "davinci": "davinci",
         "finix": "finix",

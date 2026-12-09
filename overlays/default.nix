@@ -1,4 +1,4 @@
-inputs: [
+inputs: with inputs; [
   (import ./trim-bibata.nix)
   (import ./trim-iosevka.nix)
   (import ./nautilus-gstreamer.nix)
@@ -6,16 +6,17 @@ inputs: [
   (import ./intel-lpmd-arrowlake-h.nix)
 
   # adds packages from overlays to systemPackages
-  inputs.nix-index-database.overlays.nix-index
-  inputs.helium.overlays.default
-  inputs.finix-plymouth.overlays.default
-  inputs.davinci.overlays.default
-  inputs.photocraft.overlays.default
+  nix-index-database.overlays.nix-index
+  helium.overlays.default
+  finix-plymouth.overlays.default
+  davinci.overlays.default
+  photocraft.overlays.default
+  cedarlogic.overlays.default
 
   # replaces helix with custom fork
-  inputs.helix-fork.overlays.default
+  helix-fork.overlays.default
 
   # dropped:
   # (import ./sushi-heif.nix)             # time taking
-  # inputs.chimerautils.overlays.default  # still not fledged out
+  # chimerautils.overlays.default  # still not fledged out
 ]

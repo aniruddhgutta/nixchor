@@ -18,6 +18,7 @@
     obs-studio
     davinci-resolve-studio
     photocraft
+    cedarlogic
 
     # misc apps
     helium

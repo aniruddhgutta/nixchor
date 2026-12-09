@@ -44,6 +44,12 @@
       url = "github:nolight132/photocraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # cedarlogic (fork)
+    cedarlogic = {
+      url = "github:aniruddhgutta/CedarLogic";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
