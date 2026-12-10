@@ -15,6 +15,7 @@
   ++ (with modules; [
     niri
     xwayland-satellite
+    autologin
   ]);
 
   # enable niri with xwayland-satellite
@@ -24,17 +25,18 @@
   };
 
   # enable required services
-  # TODO: switch to seatd for a lighter stack
-  services = {
-    elogind.enable = true;
-    dbus.enable = true;
-  };
+  services.dbus.enable = true;
 
   # autolaunch niri if greetd is enabled
   services.greetd.settings.initial_session = lib.mkIf config.programs.tuigreet.enable {
     command = "${pkgs.dbus}/bin/dbus-run-session -- ${lib.getExe config.programs.niri.package} --session";
     user = "vye";
   };
+
+  # autolaunch niri if tuigreet is disabled
+  services.autologin.command = pkgs.writeShellScript "autologin.sh" ''
+    exec ${pkgs.dbus}/bin/dbus-run-session -- ${lib.getExe config.programs.niri.package} --session
+  '';
 
   # install required xdg-portals
   xdg.portal = {

@@ -12,7 +12,7 @@ let
 in
 {
   imports = [
-    ./dinit.nix
+    ../dinit.nix
 
     # finix modules
     community.pipewire

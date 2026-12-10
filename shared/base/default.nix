@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ./autologin.nix
     ./backlight.nix
     ./kernel.nix
     ./limine.nix
@@ -14,15 +15,18 @@
     ./networking.nix
     ./nix.nix
     ./packages.nix
+    ./stack.nix
     ./tlp.nix
     ./security.nix
     ./users.nix
   ]
   # note: overlays are imported in nix.nix
   ++ (with modules; [
+    autologin
     chronyd
     fcron
     getty
+    tuigreet
   ]);
 
   # set timezone
@@ -30,9 +34,6 @@
 
   # use busybox for coreutils
   programs.coreutils.package = pkgs.busybox;
-
-  # set udev-implementation to eudev
-  services.udev.enable = true;
 
   # set cron implementation to fcron
   services.fcron.enable = true;

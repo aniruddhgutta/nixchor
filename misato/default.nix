@@ -16,6 +16,9 @@
   # enable microcode updates
   hardware.cpu.amd.updateMicrocode = true;
 
+  # no seat manager needed
+  stack.session = "none";
+
   services = {
     # enable dhcpcd
     dhcpcd.enable = true;

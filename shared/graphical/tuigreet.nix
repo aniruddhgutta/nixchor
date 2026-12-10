@@ -1,4 +1,5 @@
 {
+  lib,
   modules,
   ...
 }:
@@ -8,7 +9,7 @@
 
   # configure tuigreet
   programs.tuigreet = {
-    enable = true;
+    enable = lib.mkDefault true;
     extraArgs = [
       "-t" "-r"
       "--theme" "border=magenta;text=cyan;prompt=cyan;time=blue;action=blue;button=yellow;container=black;input=green"

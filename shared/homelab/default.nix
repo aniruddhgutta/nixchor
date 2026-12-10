@@ -1,20 +1,10 @@
-{
-  modules,
-  lib,
-  pkgs,
-  ...
-}:
+{ ... }:
 
 {
   imports = [
     ./containers.nix
     ./openssh.nix
-
-    # TODO: port to finit
-    # ./services.nix
-
-    # finix modules
-    modules.autologin
+    ./services.nix
   ];
 
   # TODO: check if needed
@@ -23,13 +13,4 @@
 
   # enable tailscale
   services.tailscale.enable = true;
-
-  # enable autologin
-  services.autologin = {
-    enable = true;
-    user = "vye";
-    command = pkgs.writeShellScript "autologin.sh" ''
-      exec ${lib.getExe pkgs.yash} -l
-    '';
-  };
 }

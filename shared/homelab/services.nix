@@ -4,18 +4,29 @@
   ...
 }:
 
-{
-  systemd.services = {
-    duckdns = {
-      startAt = "*:0/5";
-      serviceConfig.Type = "oneshot";
-      script = ''${lib.getExe pkgs.curl} -fsS "https://www.duckdns.org/update?domains=vye&token=$(cat /etc/duckdns-token)&ip="'';
-    };
+let
+  duckdns = pkgs.writeShellScript "duckdns" ''
+    read -r t < /etc/duckdns-token
+    ${lib.getExe pkgs.curl} -fsS "https://www.duckdns.org/update?domains=vye&token=$t&ip="
+  '';
 
-    screen-dim = {
-      wantedBy = [ "multi-user.target" ];
-      serviceConfig.Type = "oneshot";
-      script = "echo 5 | tee /sys/class/backlight/*/brightness";
-    };
+  dim = pkgs.writeShellScript "screen-dim" ''
+    for c in /sys/class/backlight/*; do
+      echo 5 > "$c/brightness"
+    done
+  '';
+in
+{
+  # update duckdns every 5 minutes
+  providers.scheduler.tasks.duckdns = {
+    interval = "5m";
+    command = "${duckdns}";
+  };
+
+  # dim the screen on boot
+  finit.tasks.screen-dim = {
+    description = "dim screen";
+    command = "${dim}";
+    remain-after-exit = true;
   };
 }

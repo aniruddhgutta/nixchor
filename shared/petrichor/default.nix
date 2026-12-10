@@ -8,6 +8,6 @@
     ./services.nix
 
     ../nautilus.nix
-    ../niri.nix
+    ../graphical/niri.nix
   ];
 }
