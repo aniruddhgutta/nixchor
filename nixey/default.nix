@@ -19,6 +19,9 @@
   # enable tailscale
   services.tailscale.enable = true;
 
+  # disable tuigreet
+  programs.tuigreet.enable = false;
+
   # disable services from starting on boot
   finit = {
     services.tailscaled.manual-start = lib.mkIf config.services.tailscale.enable true;
