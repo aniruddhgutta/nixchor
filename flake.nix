@@ -5,41 +5,32 @@
     # nixpkgs (unstable)
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # nix-index databases
+    # nix-index database (for comma)
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # finix-related inputs
+    # finix-related
     finix.url = "github:finix-community/finix";
     community-modules.url = "github:aniruddhgutta/community-modules/intel-lpmd";
 
-    # macos inspired plymouth theme
-    finix-plymouth.url = "github:aniruddhgutta/finix-plymouth";
-
-    # custom helix fork
+    # helix (fork)
     helix-fork = {
       url = "github:aniruddhgutta/helix/custom";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # helium (uses upstream's .deb releases)
+    # helium (prebuilt)
     helium = {
       url = "github:aniruddhgutta/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # chimerautils (wip)
-    # chimerautils = {
-    #   url = "github:aniruddhgutta/chimerautils-nix";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
-
-    # davinci-resolve-studio (definitely paid)
+    # davinci-resolve-studio (prebuilt)
     davinci.url = "github:aniruddhgutta/davinci-nix";
 
-    # photocraft (slop > adobe)
+    # photocraft (prebuilt)
     photocraft = {
       url = "github:nolight132/photocraft-flake";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -50,6 +41,15 @@
       url = "github:aniruddhgutta/CedarLogic";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # chimerautils (wip)
+    # chimerautils = {
+    #   url = "github:aniruddhgutta/chimerautils-nix";
+    #   inputs.nixpkgs.follows = "nixpkgs";
+    # };
+
+    # macos inspired plymouth theme
+    # finix-plymouth.url = "github:aniruddhgutta/finix-plymouth";
   };
 
   outputs =
@@ -91,7 +91,7 @@
 
             # default modules
             ./shared/base
-            ./${hostname}
+            ./hosts/${hostname}
           ]
           ++ extraModules;
         };

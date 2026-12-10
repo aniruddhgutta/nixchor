@@ -8,7 +8,6 @@ inputs: with inputs; [
   # adds packages from overlays to systemPackages
   nix-index-database.overlays.nix-index
   helium.overlays.default
-  finix-plymouth.overlays.default
   davinci.overlays.default
   photocraft.overlays.default
   cedarlogic.overlays.default
@@ -17,6 +16,7 @@ inputs: with inputs; [
   helix-fork.overlays.default
 
   # dropped:
-  # (import ./sushi-heif.nix)             # time taking
-  # chimerautils.overlays.default  # still not fledged out
+  # (import ./sushi-heif.nix)        # time taking
+  # chimerautils.overlays.default    # still not fledged out
+  # finix-plymouth.overlays.default  # fairly useless
 ]
