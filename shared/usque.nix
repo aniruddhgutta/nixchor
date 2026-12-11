@@ -43,4 +43,11 @@
     );
 
   };
+
+  # use usque without a password
+  environment.etc."doas.conf".text = ''
+    permit nopass :wheel cmd initctl args start usque
+    permit nopass :wheel cmd initctl args stop usque
+    permit nopass :wheel cmd initctl args restart usque
+  '';
 }
