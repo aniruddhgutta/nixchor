@@ -22,6 +22,13 @@
   # disable tuigreet
   programs.tuigreet.enable = false;
 
+  # try gardendevd + sessiond
+  # BUG: niri won't launch
+  stack = {
+    session = "sessiond";
+    devices = "gardendevd";
+  };
+
   # disable services from starting on boot
   finit = {
     services.tailscaled.manual-start = lib.mkIf config.services.tailscale.enable true;
