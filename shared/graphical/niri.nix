@@ -33,11 +33,6 @@
     user = "vye";
   };
 
-  # autolaunch niri if tuigreet is disabled
-  services.autologin.command = pkgs.writeShellScript "autologin.sh" ''
-    exec ${pkgs.dbus}/bin/dbus-run-session -- ${lib.getExe config.programs.niri.package} --session
-  '';
-
   # install required xdg-portals
   xdg.portal = {
     enable = true;
