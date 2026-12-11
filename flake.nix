@@ -33,23 +33,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # photocraft (prebuilt)
-    photocraft = {
-      url = "github:nolight132/photocraft-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # cedarlogic (fork)
     cedarlogic = {
       url = "github:aniruddhgutta/CedarLogic";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # chimerautils (wip)
-    # chimerautils = {
-    #   url = "github:aniruddhgutta/chimerautils-nix";
-    #   inputs.nixpkgs.follows = "nixpkgs";
-    # };
 
     # macos inspired plymouth theme
     # finix-plymouth.url = "github:aniruddhgutta/finix-plymouth";

@@ -9,7 +9,6 @@ inputs: with inputs; [
   nix-index-database.overlays.nix-index
   helium.overlays.default
   davinci.overlays.default
-  photocraft.overlays.default
   cedarlogic.overlays.default
 
   # replaces helix with custom fork

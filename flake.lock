@@ -162,26 +162,6 @@
         "type": "github"
       }
     },
-    "photocraft": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796940128,
-        "narHash": "sha256-udwB+hrgG2BVe4jvnB67XEdw/zXeLn2wLbzrCYAEYMo=",
-        "owner": "nolight132",
-        "repo": "photocraft-flake",
-        "rev": "05d327fd4bc3e9ec5293a9630cbc30c0c2b0434e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nolight132",
-        "repo": "photocraft-flake",
-        "type": "github"
-      }
-    },
     "root": {
       "inputs": {
         "cedarlogic": "cedarlogic",
@@ -191,8 +171,7 @@
         "helium": "helium",
         "helix-fork": "helix-fork",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs",
-        "photocraft": "photocraft"
+        "nixpkgs": "nixpkgs"
       }
     }
   },
