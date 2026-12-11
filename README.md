@@ -14,7 +14,7 @@ the original idea of user friendly, functional and clean dotfiles.
 - `petrichor` will still remain installable by (WIP) setup scripts.
 
 > [!NOTE]
-> looking for a vanilla `nixos` configuration? check out the
+> Looking for a vanilla `nixos` configuration? check out the
 [nixos branch](../nixos), but please don't use it, it's not maintained anymore.
 
 ---
@@ -35,9 +35,11 @@ the original idea of user friendly, functional and clean dotfiles.
 | container | docker (WIP)                                            |
 
 > [!NOTE]
-> Session manager follows your device manager.
-> `eudev` --> `elogind` (or) `mdev` --> `seatd`.
-> In order to switch stacks, simply switch your device manager.
+> Session and device options are defined in `base/stack.nix` and can be
+> configured with:
+> `stack.devices = <device manager` and `stack.session = <session>`
+>
+> Defaults: `eudev` and `elogind`
 
 ---
 
@@ -51,11 +53,17 @@ For `misato` (my homelabs):
 
 ## Installation
 
-Unfortunately `finix` doesn't have a native installer right now, so you'll have
-to bootstrap it from a `nixos` image. However it's a fairly straightforward
-method to install finix (with a flake-based setup such as mine) by following
-the instructions given on their docs -
-[installation](https://finix-community.github.io/finix/installation.html).
+The recommended installation method according to the
+[wiki](https://finix-community.github.io/finix) is to bootstrap it from a
+`nixos` image or use their experimental
+[graphical installer](https://github.com/finix-community/installer).
+
+An existing `nixos` installation can also be converted to a `finix` install by
+following the [configuration](https://finix-community.github.io/finix/installation.html#configuration)
+section on the installation page of the wiki, and building a new _bootable_
+generation (eg: `nh os boot .`), but isn't recommended by the community due to
+messy issues which can arise. However I haven't observed any myself when I was
+daily driving a `finix`-`nixos` multi-boot install on my laptop.
 
 ---
 
@@ -92,5 +100,6 @@ Some experiments I haven't gotten to yet:
 - [ ] try out `keventd` and `gardendevd`
 - [ ] explore overlays made by the [finix community](https://discord.gg/nVe5Zkaypg)
 - [x] package `chimerautils` to replace `busybox`
-- [ ] restructure repo to allow for drop-in config switches
+- [x] restructure repo to allow for drop-in config switches
 - [ ] add a river config aiming to be super minimal
+- [ ] switch from `docker` to `podman`
