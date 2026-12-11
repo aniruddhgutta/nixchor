@@ -16,7 +16,7 @@
     # creative
     ffmpeg-headless
     obs-studio
-    davinci-resolve-studio
+    # davinci-resolve-studio
     photocraft
     cedarlogic
 

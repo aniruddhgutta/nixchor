@@ -28,7 +28,10 @@
     };
 
     # davinci-resolve-studio (prebuilt)
-    davinci.url = "github:aniruddhgutta/davinci-nix";
+    davinci = {
+      url = "github:aniruddhgutta/davinci-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # photocraft (prebuilt)
     photocraft = {
