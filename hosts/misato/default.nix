@@ -19,20 +19,10 @@
   # no seat manager needed
   stack.session = "none";
 
+  # enable various services
   services = {
-    # enable dhcpcd
     dhcpcd.enable = true;
-
-    # enable earlyoom
-    earlyoom = {
-      enable = true;
-      extraArgs = [
-        "-r"
-        "3600"
-      ];
-    };
-
-    # enable zram
+    earlyoom.enable = true;
     zram-swap.enable = true;
   };
 }
