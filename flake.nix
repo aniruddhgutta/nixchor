@@ -3,7 +3,7 @@
 
   inputs = {
     # nixpkgs (unstable)
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
 
     # nix-index database (for comma)
     nix-index-database = {
