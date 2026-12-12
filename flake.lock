@@ -99,11 +99,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795973666,
-        "narHash": "sha256-b5CGJf1ZYwg0nUCP+LbxzES28Di+F/bZ7vK/i7AlUwY=",
+        "lastModified": 1797083474,
+        "narHash": "sha256-aKF04vaj+s5prEokv9pwley8rFkJ1ZnIjBIJfMSxUAM=",
         "owner": "aniruddhgutta",
         "repo": "helix",
-        "rev": "0abbfbb04c306cc7e5b46cd1b2d5358b1138a3a8",
+        "rev": "2280b82aaefa651253365538037d2e05ef5bcbe1",
         "type": "github"
       },
       "original": {

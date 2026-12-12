@@ -41,9 +41,31 @@
     impala
 
     # text editor
-    helix
     nixd
     nixfmt
     shfmt
+
+    # trim helix grammars
+    (pkgs.helix.override {
+      includeGrammarIf = g: builtins.elem g.name [
+        # your languages
+        "bash" "c" "cpp" "python" "rust" "go" "nix" "scheme" "lua"
+
+        # build and config files
+        "cmake" "make" "meson" "just" "dockerfile" "toml" "yaml" "json"
+        "json5" "ini" "ld" "devicetree" "kconfig"
+
+        # markdown and docs
+        "markdown" "markdown_inline" "html" "css" "javascript"
+
+        # go and rust extras, git
+        "gomod" "gowork" "gotmpl" "go-format-string" "rust-format-args"
+        "gitcommit" "git-config" "git-rebase" "gitignore" "gitattributes"
+        "diff"
+
+        # injected into other languages
+        "comment" "regex" "jsdoc" "query"
+      ];
+    })
   ];
 }
