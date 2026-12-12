@@ -69,19 +69,25 @@ in
       restart = true;
       log-type = "buffer";
     };
+
     pipewire-pulse = {
       type = "process";
       command = "${pw.package}/bin/pipewire-pulse";
       prepared-by = [ "pipewire" ];
       restart = true;
     };
+
+    # ref: https://github.com/finix-community/community-modules/blob/main/modules/programs/pipewire/README.md#usage
+    wireplumber-delay = {
+      type = "scripted";
+      command = "${config.programs.coreutils.package}/bin/sleep 0.5";
+      depends-on = [ "pipewire-pulse" ];
+    };
+
     wireplumber = {
       type = "process";
-      command = "${pkgs.writeShellScript "wireplumber-start" ''
-        ${config.programs.coreutils.package}/bin/sleep 0.5 # needed by mdevd
-        exec ${pw.wireplumber.package}/bin/wireplumber
-      ''}";
-      prepared-by = [ "pipewire-pulse" ];
+      command = "${pw.wireplumber.package}/bin/wireplumber";
+      prepared-by = [ "wireplumber-delay" ];
       restart = true;
     };
   };
