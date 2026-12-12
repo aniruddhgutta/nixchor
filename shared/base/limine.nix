@@ -46,5 +46,5 @@
     };
   };
 
-  environment.systemPackages = lib.mkIf config.programs.limine.secureBoot.enable [ pkgs.sbctl ];
+  environment.systemPackages = lib.optionals config.programs.limine.secureBoot.enable [ pkgs.sbctl ];
 }

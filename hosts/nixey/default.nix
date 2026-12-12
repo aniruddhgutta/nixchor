@@ -46,7 +46,7 @@
   ];
 
   # add windows entry to limine
-  programs.limine.extraEntries = lib.mkIf (config.fileSystems ? "/media/windows") ''
+  programs.limine.extraEntries = lib.optionalString (config.fileSystems ? "/media/windows") ''
     /Windows 11
       protocol: efi_boot_entry
       entry: Windows Boot Manager

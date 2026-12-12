@@ -43,7 +43,7 @@
   };
 
   # use gtk file picker when nautilus isn't installed
-  environment.etc = lib.mkIf (!lib.elem pkgs.nautilus config.environment.systemPackages) {
+  environment.etc = lib.optionalAttrs (!lib.elem pkgs.nautilus config.environment.systemPackages) {
     "xdg/xdg-desktop-portal/niri-portals.conf".text = ''
       [preferred]
       default=gnome;gtk
