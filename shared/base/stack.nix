@@ -53,6 +53,6 @@ in
 
     # required for graphical environments
     services.mdevd.nlgroups = lib.mkIf (cfg.devices == "mdevd") 4;
-    users.users.vye.extraGroups = lib.mkIf (cfg.session == "seatd") [ "seatd" ];
+    users.users.vye.extraGroups = lib.mkIf (cfg.session == "seatd") [ "seat" ];
   };
 }
