@@ -45,9 +45,10 @@
   };
 
   # use usque without a password
-  environment.etc."doas.conf".text = ''
-    permit nopass :wheel cmd initctl args start usque
-    permit nopass :wheel cmd initctl args stop usque
-    permit nopass :wheel cmd initctl args restart usque
-  '';
+  providers.privileges.rules = map (a: {
+    command = "initctl";
+    args = [ a "usque" ];
+    groups = [ "wheel" ];
+    requirePassword = false;
+  }) [ "start" "status" "stop" "reload" "restart" ];
 }

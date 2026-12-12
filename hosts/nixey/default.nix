@@ -35,9 +35,15 @@
     tasks.tailscale-up.manual-start = lib.mkIf config.services.tailscale.enable true;
   };
 
-  # change conservation mode passwordless
-  environment.etc."doas.conf".text =
-    "permit nopass :wheel cmd tee args /sys/bus/platform/devices/VPC2004:00/conservation_mode\n";
+  # change conservation mode without a password
+  providers.privileges.rules = [
+    {
+      command = "tee";
+      args = [ "/sys/bus/platform/devices/VPC2004:00/conservation_mode" ];
+      groups = [ "wheel" ];
+      requirePassword = false;
+    }
+  ];
 
   # add windows entry to limine
   programs.limine.extraEntries = lib.mkIf (config.fileSystems ? "/media/windows") ''

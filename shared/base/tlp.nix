@@ -27,6 +27,11 @@
     };
   };
 
-  # use tlp without a password
-  environment.etc."doas.conf".text = "permit nopass :wheel cmd tlp\n";
+  # change power-modes without a password
+  providers.privileges.rules = map (m: {
+    command = "tlp";
+    args = [ m ];
+    groups = [ "wheel" ];
+    requirePassword = false;
+  }) [ "performance" "balanced" "power-saver" "ac" "bat" ];
 }
