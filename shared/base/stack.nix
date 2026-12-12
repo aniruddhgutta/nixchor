@@ -40,18 +40,19 @@ in
       }
     ];
 
-    # set udev-implementation to eudev
+    # set udev-implementation
     services.udev.enable = cfg.devices == "udev";
     services.mdevd.enable = cfg.devices == "mdevd";
     services.gardendevd.enable = cfg.devices == "gardendevd";
     services.keventd.enable = cfg.devices == "keventd";
 
-    # TODO: switch to seatd for a lighter stack
+    # set session implementation
     services.elogind.enable = cfg.session == "elogind";
     services.sessiond.enable = cfg.session == "sessiond";
     services.seatd.enable = cfg.session == "seatd";
 
     # required for graphical environments
     services.mdevd.nlgroups = lib.mkIf (cfg.devices == "mdevd") 4;
+    users.users.vye.extraGroups = lib.mkIf (cfg.session == "seatd") [ "seatd" ];
   };
 }

@@ -22,11 +22,12 @@
   # disable tuigreet
   programs.tuigreet.enable = false;
 
-  # try gardendevd + sessiond
+  # try mdevd + seatd
+  # NOTE: sessiond can't handle seats yet
   # BUG: niri won't launch
   stack = {
-    session = "sessiond";
-    devices = "gardendevd";
+    devices = "mdevd";
+    session = "seatd";
   };
 
   # disable services from starting on boot
