@@ -22,9 +22,7 @@
   # disable tuigreet
   programs.tuigreet.enable = false;
 
-  # try mdevd + seatd
-  # NOTE: sessiond can't handle seats yet
-  # BUG: niri won't launch
+  # minimal stack
   stack = {
     devices = "mdevd";
     session = "seatd";
@@ -87,19 +85,19 @@
     ];
   };
 
-  services.udev.packages = [
-    # workaround for intel be200 not waking up from sleep
-    # ref: https://ratatoskr.run/linux-pci/2026/07/17301729/t
-    (pkgs.writeTextDir "etc/udev/rules.d/60-be200-d3cold.rules" ''
-      ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x8086", ATTR{device}=="0x272b", ATTR{d3cold_allowed}="0"
-    '')
+  finit.tasks.pci-quirks = {
+    description = "pci quirks (replaces udev rules)";
+    command = "${pkgs.writeShellScript "pci-quirks" ''
+      # drop the unused O2 Micro SD reader (57:00.0):
+      # sdhci-pci keeps it and root port 1c.0 in D0 even with no card,
+      # which blocks deep package c-states
+      echo 1 > /sys/bus/pci/devices/0000:57:00.0/remove
 
-    # drop the unused O2 Micro SD reader (57:00.0): sdhci-pci keeps it and
-    # root port 1c.0 in D0 even with no card, which blocks deep package c-states
-    (pkgs.writeTextDir "etc/udev/rules.d/61-sdreader-remove.rules" ''
-      ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1217", ATTR{device}=="0x8621", ATTR{remove}="1"
-    '')
-  ];
+      # workaround for intel be200 not waking up from sleep
+      # ref: https://ratatoskr.run/linux-pci/2026/07/17301729/t
+      echo 0 > /sys/bus/pci/devices/<be200-addr>/d3cold_allowed
+    ''}";
+  };
 
   # (for testing various freeze-related solutions)
   # programs.modprobe.blacklist = [ "iwlwifi" ];

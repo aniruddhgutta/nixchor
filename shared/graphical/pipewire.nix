@@ -9,6 +9,10 @@
 
 let
   pw = config.programs.pipewire;
+
+  # seatd related helpers
+  seatd = config.stack.session == "seatd";
+  seat = config.services.seatd.group;
 in
 {
   imports = [
@@ -52,23 +56,33 @@ in
   };
 
   # pipewire uses rtkit to aquire realtime priority
-  services.rtkit.enable = true;
+  services = {
+    rtkit.enable = true;
+    rtkit.extraGroups = lib.optionals seatd [ seat ];
+  };
 
   # start pipewire as a user service (when dinit is enabled)
-  dinit.user.services = lib.mkIf config.dinit.enable {
+  dinit.user.services = lib.optionalAttrs config.dinit.enable {
     pipewire = {
       type = "process";
       command = "${pw.package}/bin/pipewire";
-    };
-    wireplumber = {
-      type = "process";
-      command = "${pw.wireplumber.package}/bin/wireplumber";
-      depends-on = [ "pipewire" ];
+      restart = true;
+      log-type = "buffer";
     };
     pipewire-pulse = {
       type = "process";
       command = "${pw.package}/bin/pipewire-pulse";
-      depends-on = [ "pipewire" ];
+      prepared-by = [ "pipewire" ];
+      restart = true;
+    };
+    wireplumber = {
+      type = "process";
+      command = "${pkgs.writeShellScript "wireplumber-start" ''
+        ${config.programs.coreutils.package}/bin/sleep 0.5 # needed by mdevd
+        exec ${pw.wireplumber.package}/bin/wireplumber
+      ''}";
+      prepared-by = [ "pipewire-pulse" ];
+      restart = true;
     };
   };
 }

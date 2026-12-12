@@ -95,9 +95,9 @@ Some experiments I haven't gotten to yet:
 - [ ] try [hjem](https://hjem.feel-co.org) for pure-nix dotfiles
 - [ ] configure [sops](https://github.com/mic92/sops-nix) for secrets management
 - [ ] custom kernel
-- [ ] flesh out `mdevd + seatd` stack for `nixey`
-- [ ] switch from `elogind` to `sessiond + zzz`
-- [ ] try out `keventd` and `gardendevd`
+- [x] flesh out `mdevd + seatd` stack for `nixey`
+- [x] try out `keventd` and `gardendevd`
+- [ ] setup hibernation with `zzz`
 - [ ] explore overlays made by the [finix community](https://discord.gg/nVe5Zkaypg)
 - [x] package `chimerautils` to replace `busybox`
 - [x] restructure repo to allow for drop-in config switches

@@ -6,6 +6,15 @@
 
 let
   cfg = config.stack;
+
+  # seatd related helpers
+  seatd = cfg.session == "seatd";
+  seat = config.services.seatd.group;
+  nopass = cmd: {
+    command = cmd;
+    groups = [ seat ];
+    requirePassword = false;
+  };
 in
 {
   options.stack = {
@@ -14,7 +23,7 @@ in
         "udev"
         "mdevd"
         "gardendevd"
-        "keventd"
+        "keventd" # doesn't finish booting... ever
       ];
       default = "udev";
       description = "Device manager to use.";
@@ -24,8 +33,8 @@ in
       type = lib.types.enum [
         "none"
         "elogind"
-        "sessiond"
         "seatd"
+        "sessiond" # wip, not supported
       ];
       default = "elogind";
       description = "Session/seat manager to use.";
@@ -33,6 +42,7 @@ in
   };
 
   config = {
+    # force eudev when elogind is selected
     assertions = [
       {
         assertion = cfg.session == "elogind" -> cfg.devices == "udev";
@@ -53,6 +63,23 @@ in
 
     # required for graphical environments
     services.mdevd.nlgroups = lib.mkIf (cfg.devices == "mdevd") 4;
-    users.users.vye.extraGroups = lib.mkIf (cfg.session == "seatd") [ "seat" ];
+
+    # handle cases which require logind:
+    # add extra groups due to a lack of uaccess acls
+    users.users.vye.extraGroups = lib.optionals seatd [
+      seat
+      "audio"
+      "video"
+      "input"
+    ];
+
+    # allow no-password usage for few commands
+    providers.privileges.rules = lib.optionals seatd [
+      (nopass "poweroff")
+      (nopass "reboot")
+    ];
+
+    # fix iwd race condition
+    finit.services.iwd.conditions = lib.optionals seatd "service/dbus/ready";
   };
 }
