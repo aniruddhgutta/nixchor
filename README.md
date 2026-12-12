@@ -90,7 +90,7 @@ daily driving a `finix`-`nixos` multi-boot install on my laptop.
 
 Some experiments I haven't gotten to yet:
 
-- [ ] try [generic-services](https://github.com/parzivale/finix/tree/generic-services)
+- [ ] try [generic-services](https://github.com/ginix-org/ginix)
       with `dinit` or `sinit`
 - [ ] try [hjem](https://hjem.feel-co.org) for pure-nix dotfiles
 - [ ] configure [sops](https://github.com/mic92/sops-nix) for secrets management
