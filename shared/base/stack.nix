@@ -78,8 +78,5 @@ in
       (nopass "poweroff")
       (nopass "reboot")
     ];
-
-    # fix iwd race condition
-    finit.services.iwd.conditions = lib.optionals seatd "service/dbus/ready";
   };
 }

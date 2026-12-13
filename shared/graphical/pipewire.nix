@@ -77,17 +77,10 @@ in
       restart = true;
     };
 
-    # ref: https://github.com/finix-community/community-modules/blob/main/modules/programs/pipewire/README.md#usage
-    wireplumber-delay = {
-      type = "scripted";
-      command = "${config.programs.coreutils.package}/bin/sleep 0.5";
-      depends-on = [ "pipewire-pulse" ];
-    };
-
     wireplumber = {
       type = "process";
       command = "${pw.wireplumber.package}/bin/wireplumber";
-      prepared-by = [ "wireplumber-delay" ];
+      prepared-by = [ "pipewire-pulse" ];
       restart = true;
     };
   };
