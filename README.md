@@ -29,8 +29,8 @@ the original idea of user friendly, functional and clean dotfiles.
 | network   | iwd (opt: dhcpcd)                                       |
 | cron      | fcron                                                   |
 | logger    | sysklogd                                                |
-| session   | elogind / seatd (WIP)                                   |
-| device    | eudev / mdevd (WIP)                                     |
+| session   | seatd                                                   |
+| device    | gardendevd                                              |
 | greeter   | tuigreet                                                |
 | container | docker (WIP)                                            |
 

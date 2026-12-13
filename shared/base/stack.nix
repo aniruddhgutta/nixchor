@@ -21,7 +21,7 @@ in
     devices = lib.mkOption {
       type = lib.types.enum [
         "udev"
-        "mdevd"
+        "mdevd" # wireplumber and iwd are a bit icky
         "gardendevd"
         "keventd" # doesn't finish booting... ever
       ];

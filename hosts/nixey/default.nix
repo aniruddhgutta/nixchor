@@ -24,7 +24,7 @@
 
   # minimal stack
   stack = {
-    devices = "mdevd";
+    devices = "gardendevd";
     session = "seatd";
   };
 
