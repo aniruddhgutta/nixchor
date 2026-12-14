@@ -24,6 +24,7 @@
   ++ (with modules; [
     autologin
     chronyd
+    dinit
     fcron
     getty
     tuigreet
@@ -34,6 +35,12 @@
 
   # use busybox for coreutils
   programs.coreutils.package = pkgs.busybox;
+
+  # use dinit
+  dinit = {
+    enable = true;
+    userSupervisor.enable = true;
+  };
 
   # set cron implementation to fcron
   services.fcron.enable = true;

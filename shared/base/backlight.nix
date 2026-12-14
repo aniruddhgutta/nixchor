@@ -29,16 +29,15 @@ in
   programs.brightnessctl.enable = true;
 
   # restore brightness
-  finit.tasks = {
+  providers.services.units = {
     backlight-restore = {
       description = "restore backlight";
-      command = "${backlight} start";
-      remain-after-exit = true;
+      requires = [ "tmpfiles-setup" "devices-settled" ];
+      type.oneshot.command = "${backlight} start";
     };
     backlight-save = {
       description = "save backlight";
-      command = "${backlight} stop";
-      runlevel = "06";
+      type.shutdown.command = "${backlight} stop";
     };
   };
 }

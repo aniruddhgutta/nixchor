@@ -29,11 +29,14 @@
   };
 
   # disable services from starting on boot
-  finit = {
-    services.tailscaled.manual-start = lib.mkIf config.services.tailscale.enable true;
-    services.bluetooth.manual-start = lib.mkIf config.services.bluetooth.enable true;
-    tasks.tailscale-up.manual-start = lib.mkIf config.services.tailscale.enable true;
-  };
+  dinit.services =
+    lib.optionalAttrs config.services.tailscale.enable {
+      tailscaled.default = lib.mkForce false;
+      tailscale-up.default = lib.mkForce false;
+    }
+    // lib.optionalAttrs config.services.bluetooth.enable {
+      bluetooth.default = lib.mkForce false;
+    };
 
   # change conservation mode without a password
   providers.privileges.rules = [
@@ -62,8 +65,8 @@
       enable = true;
       extraPackages = with pkgs; [
         intel-media-driver
-        vpl-gpu-rt
         intel-compute-runtime
+        vpl-gpu-rt
       ];
     };
   };
@@ -91,9 +94,10 @@
     ];
   };
 
-  finit.tasks.pci-quirks = {
+  providers.services.units.pci-quirks = {
     description = "pci quirks (replaces udev rules)";
-    command = "${pkgs.writeShellScript "pci-quirks" ''
+    requires = [ "devices-settled" ];
+    type.oneshot.command = "${pkgs.writeShellScript "pci-quirks" ''
       # drop the unused O2 Micro SD reader (57:00.0):
       # sdhci-pci keeps it and root port 1c.0 in D0 even with no card,
       # which blocks deep package c-states
@@ -101,7 +105,7 @@
 
       # workaround for intel be200 not waking up from sleep
       # ref: https://ratatoskr.run/linux-pci/2026/07/17301729/t
-      echo 0 > /sys/bus/pci/devices/<be200-addr>/d3cold_allowed
+      echo 0 > /sys/bus/pci/devices/0000:01:00.0/d3cold_allowed
     ''}";
   };
 

@@ -9,6 +9,7 @@
 
 let
   pw = config.programs.pipewire;
+  svc = command: { type.service.command = command; };
 
   # seatd related helpers
   seatd = config.stack.session == "seatd";
@@ -16,9 +17,6 @@ let
 in
 {
   imports = [
-    ../dinit.nix
-
-    # finix modules
     community.pipewire
     modules.rtkit
   ];
@@ -61,27 +59,14 @@ in
     rtkit.extraGroups = lib.optionals seatd [ seat ];
   };
 
-  # start pipewire as a user service (when dinit is enabled)
-  dinit.user.services = lib.optionalAttrs config.dinit.enable {
-    pipewire = {
-      type = "process";
-      command = "${pw.package}/bin/pipewire";
-      restart = true;
-      log-type = "buffer";
+  # start pipewire as a user service
+  providers.services.users.vye.units = {
+    pipewire = svc "${pw.package}/bin/pipewire";
+    pipewire-pulse = svc "${pw.package}/bin/pipewire-pulse" // {
+      requires = [ "pipewire" ];
     };
-
-    pipewire-pulse = {
-      type = "process";
-      command = "${pw.package}/bin/pipewire-pulse";
-      prepared-by = [ "pipewire" ];
-      restart = true;
-    };
-
-    wireplumber = {
-      type = "process";
-      command = "${pw.wireplumber.package}/bin/wireplumber";
-      prepared-by = [ "pipewire-pulse" ];
-      restart = true;
+    wireplumber = svc "${pw.wireplumber.package}/bin/wireplumber" // {
+      requires = [ "pipewire-pulse" ];
     };
   };
 }

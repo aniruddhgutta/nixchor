@@ -22,17 +22,16 @@
     },
     "community-modules": {
       "locked": {
-        "lastModified": 1794198189,
-        "narHash": "sha256-5jYIhcw5Fr7sYsrJrPshNn/6Ot3ekn5oiwRpFeOf2n4=",
+        "lastModified": 1797250356,
+        "narHash": "sha256-1+ExFGEb7GzwZq+PWqNldeziZmWC79HtbbM4/WaiHms=",
         "owner": "aniruddhgutta",
-        "repo": "community-modules",
-        "rev": "b041245ee8eaff0a69754ea9be1c5476cef723e6",
+        "repo": "community-modules-ginix",
+        "rev": "c403a62cb0c0ccd749a1c6162a58edd2652e7a5e",
         "type": "github"
       },
       "original": {
         "owner": "aniruddhgutta",
-        "ref": "intel-lpmd",
-        "repo": "community-modules",
+        "repo": "community-modules-ginix",
         "type": "github"
       }
     },
@@ -59,16 +58,16 @@
     },
     "finix": {
       "locked": {
-        "lastModified": 1796864239,
-        "narHash": "sha256-v5RH+g0SpTIQGRbg92sXOn0QWRARf9gWMadwexXMOYg=",
-        "owner": "finix-community",
-        "repo": "finix",
-        "rev": "2d3d3ca35e060c4b067808168e082e0613182434",
+        "lastModified": 1796600505,
+        "narHash": "sha256-9ta+/oOLG3kKLk+RB65/C1gVD7NBtxHF6T29sknPDRs=",
+        "owner": "ginix-org",
+        "repo": "ginix",
+        "rev": "9cb09126a912d8df3003a1578decfcdc82fb0a7c",
         "type": "github"
       },
       "original": {
-        "owner": "finix-community",
-        "repo": "finix",
+        "owner": "ginix-org",
+        "repo": "ginix",
         "type": "github"
       }
     },

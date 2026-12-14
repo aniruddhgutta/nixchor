@@ -23,7 +23,7 @@ the original idea of user friendly, functional and clean dotfiles.
 
 | nixchor   | utils                                                   |
 | --------- | ------------------------------------------------------- |
-| init      | finit / dinit (user services)                           |
+| init      | dinit                                                   |
 | boot      | limine (opt: secure-boot)                               |
 | coreutils | chimerautils                                            |
 | network   | iwd (opt: dhcpcd)                                       |
@@ -90,16 +90,25 @@ daily driving a `finix`-`nixos` multi-boot install on my laptop.
 
 Some experiments I haven't gotten to yet:
 
-- [ ] try [generic-services](https://github.com/ginix-org/ginix)
-      with `dinit` or `sinit`
+**NIX RELATED**
+- [x] try [generic-services](https://github.com/ginix-org/ginix) with `dinit`
 - [ ] try [hjem](https://hjem.feel-co.org) for pure-nix dotfiles
 - [ ] configure [sops](https://github.com/mic92/sops-nix) for secrets management
+- [ ] explore overlays made by the [finix community](https://discord.gg/nVe5Zkaypg)
+
+
+**KERNEL**
 - [ ] custom kernel
+- [ ] modify acpi table to fix warnings and speedup boot
+- [ ] push coldplug to finish in the background ([ref](https://tangled.org/fixeq.dev/finixified/commit/a3fdf1e0db3e879127cc14d41247853ea7fcd69d))
+- [ ] go initrdless
+- [ ] setup hibernation with `zzz`
+
+
+**LEANER STACK**
 - [x] flesh out `mdevd + seatd` stack for `nixey`
 - [x] try out `keventd` and `gardendevd`
-- [ ] setup hibernation with `zzz`
-- [ ] explore overlays made by the [finix community](https://discord.gg/nVe5Zkaypg)
-- [x] package `chimerautils` to replace `busybox`
 - [x] restructure repo to allow for drop-in config switches
+- [ ] flesh out `chimerautils` to replace `busybox`
 - [ ] add a river config aiming to be super minimal
 - [ ] switch from `docker` to `podman`

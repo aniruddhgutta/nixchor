@@ -17,5 +17,5 @@
   };
 
   # needed for tuigreet to work
-  finit.runlevel = 3;
+  # finit.runlevel = 3;
 }

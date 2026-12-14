@@ -11,9 +11,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # finix-related
-    finix.url = "github:finix-community/finix";
-    community-modules.url = "github:aniruddhgutta/community-modules/intel-lpmd";
+    # ginix-related
+    finix.url = "github:ginix-org/ginix";
+    community-modules.url = "github:aniruddhgutta/community-modules-ginix";
 
     # helix (fork)
     helix-fork = {

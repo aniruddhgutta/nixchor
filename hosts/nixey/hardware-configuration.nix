@@ -12,8 +12,8 @@
     "nvme"
     "sdhci_pci"
   ];
-  boot.initrd.kernelModules = lib.optionals (config.stack.devices == "mdevd") [ "xe" ];
-  boot.kernelModules = [ "kvm-intel" ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = lib.optionals (config.stack.devices == "mdevd") [ "xe" ];
   boot.extraModulePackages = [ ];
   boot.supportedFilesystems.ntfs3.enable = true;
 

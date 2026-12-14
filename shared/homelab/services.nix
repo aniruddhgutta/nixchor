@@ -24,9 +24,9 @@ in
   };
 
   # dim the screen on boot
-  finit.tasks.screen-dim = {
+  providers.services.units.screen-dim = {
     description = "dim screen";
-    command = "${dim}";
-    remain-after-exit = true;
+    requires = [ "devices-settled" ];
+    type.oneshot.command = "${dim}";
   };
 }
