@@ -1,4 +1,5 @@
 {
+  modules,
   community,
   config,
   lib,
@@ -6,18 +7,45 @@
   ...
 }:
 
+let
+  nopass = cmd: {
+    command = cmd;
+    groups = [ "wheel" ];
+    requirePassword = false;
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
     ./packages.nix
+
+    modules.zzz
     community.intel-lpmd
   ];
 
-  # enable bluetooth
-  services.bluetooth.enable = true;
+  # TODO: disable services from starting on boot (tailscale, bluetoothd)
+  # enable services
+  # services = {
+  #   bluetooth.enable = true;
+  #   tailscale.enable = true;
+  #   intel-lpmd.enable = true;
+  # };
 
-  # enable tailscale
-  services.tailscale.enable = true;
+  # enable zzz
+  programs.zzz.enable = true;
+  providers = {
+    resumeAndSuspend.backend = "zzz";
+    privileges.rules = [
+      # use zzz without a password
+      (nopass "zzz")
+      (nopass "ZZZ")
+
+      # change conservation mode without a password
+      ((nopass "tee") // {
+        args = [ "/sys/bus/platform/devices/VPC2004:00/conservation_mode" ];
+      })
+    ];
+  };
 
   # disable tuigreet
   programs.tuigreet.enable = false;
@@ -27,26 +55,6 @@
     devices = "gardendevd";
     session = "seatd";
   };
-
-  # disable services from starting on boot
-  dinit.services =
-    lib.optionalAttrs config.services.tailscale.enable {
-      tailscaled.default = lib.mkForce false;
-      tailscale-up.default = lib.mkForce false;
-    }
-    // lib.optionalAttrs config.services.bluetooth.enable {
-      bluetooth.default = lib.mkForce false;
-    };
-
-  # change conservation mode without a password
-  providers.privileges.rules = [
-    {
-      command = "tee";
-      args = [ "/sys/bus/platform/devices/VPC2004:00/conservation_mode" ];
-      groups = [ "wheel" ];
-      requirePassword = false;
-    }
-  ];
 
   # add windows entry to limine
   programs.limine.extraEntries = lib.optionalString (config.fileSystems ? "/media/windows") ''
@@ -71,9 +79,6 @@
     };
   };
 
-  # enable intel-lpmd
-  services.intel-lpmd.enable = true;
-
   # use proper speaker layout
   programs.modprobe.extraConfig = ''
     options snd-sof-intel-hda-generic hda_model=alc287-yoga9-bass-spk-pin
@@ -91,6 +96,10 @@
 
       # enable psr
       "xe.enable_psr=1"
+
+      # enable hibernation
+      "resume=PARTUUID=966439a2-2851-49cb-9647-1194abf655ef"
+      "resume_offset=97106736"
     ];
   };
 
