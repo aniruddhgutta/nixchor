@@ -27,6 +27,7 @@
     dinit
     fcron
     getty
+    ntpdate
     tuigreet
   ]);
 
@@ -45,8 +46,8 @@
   # set cron implementation to fcron
   services.fcron.enable = true;
 
-  # enable chrony (timesync)
-  services.chrony.enable = true;
+  # run ntpd at startup
+  services.ntpdate.enable = true;
 
   # enable finit's getty
   services.getty.enable = true;
