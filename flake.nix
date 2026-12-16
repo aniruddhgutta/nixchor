@@ -13,7 +13,7 @@
 
     # ginix-related
     finix.url = "github:ginix-org/ginix";
-    community-modules.url = "github:aniruddhgutta/community-modules-ginix";
+    community-modules.url = "github:ginix-org/community-modules";
 
     # helix (fork)
     helix-fork = {
