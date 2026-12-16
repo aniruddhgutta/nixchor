@@ -12,8 +12,11 @@
     "nvme"
     "sdhci_pci"
   ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = lib.optionals (config.stack.devices == "mdevd") [ "xe" ];
+  boot.initrd.kernelModules = lib.optionals (config.stack.devices == "mdevd") [
+    "xe"
+    "tun"
+  ];
+  boot.kernelModules = [  ];
   boot.extraModulePackages = [ ];
   boot.supportedFilesystems.ntfs3.enable = true;
 
@@ -43,6 +46,12 @@
       options = [ "subvol=@log" ];
     };
 
+    "/swap" = {
+      device = "/dev/disk/by-uuid/22ffdaac-0c73-4fc0-a156-1310775a4864";
+      fsType = "btrfs";
+      options = [ "subvol=@swap" "noatime" ];
+    };
+
     "/boot" = {
       device = "/dev/disk/by-uuid/E4DB-A40C";
       fsType = "vfat";
@@ -57,5 +66,5 @@
     };
   };
 
-  swapDevices = [ ];
+  swapDevices = [ { device = "/swap/swapfile"; } ];
 }

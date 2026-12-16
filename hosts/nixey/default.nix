@@ -52,7 +52,7 @@ in
 
   # minimal stack
   stack = {
-    devices = "gardendevd";
+    devices = "mdevd";
     session = "seatd";
   };
 
