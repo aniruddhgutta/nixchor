@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -26,7 +27,7 @@ in
   # dim the screen on boot
   providers.services.units.screen-dim = {
     description = "dim screen";
-    requires = [ "devices-settled" ];
+    requires = config.providers.devices.lib.upTo "settled";
     type.oneshot.command = "${dim}";
   };
 }

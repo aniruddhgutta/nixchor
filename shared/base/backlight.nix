@@ -1,4 +1,5 @@
 {
+  config,
   modules,
   pkgs,
   ...
@@ -32,7 +33,7 @@ in
   providers.services.units = {
     backlight-restore = {
       description = "restore backlight";
-      requires = [ "tmpfiles-setup" "devices-settled" ];
+      requires = [ "tmpfiles-setup" ] ++ config.providers.devices.lib.upTo "settled";
       type.oneshot.command = "${backlight} start";
     };
     backlight-save = {

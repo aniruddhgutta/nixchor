@@ -99,7 +99,7 @@ in
 
   providers.services.units.pci-quirks = {
     description = "pci quirks (replaces udev rules)";
-    requires = [ "devices-settled" ];
+    requires = config.providers.devices.lib.upTo "settled";
     type.oneshot.command = "${pkgs.writeShellScript "pci-quirks" ''
       # drop the unused O2 Micro SD reader (57:00.0):
       # sdhci-pci keeps it and root port 1c.0 in D0 even with no card,
