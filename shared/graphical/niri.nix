@@ -27,12 +27,6 @@
   # enable required services
   services.dbus.enable = true;
 
-  # autolaunch niri if greetd is enabled
-  services.greetd.settings.initial_session = lib.mkIf config.programs.tuigreet.enable {
-    command = "${pkgs.dbus}/bin/dbus-run-session -- ${lib.getExe config.programs.niri.package} --session";
-    user = "vye";
-  };
-
   # install required xdg-portals
   xdg.portal = {
     enable = true;

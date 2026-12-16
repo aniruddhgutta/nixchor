@@ -47,8 +47,8 @@ in
     ];
   };
 
-  # disable tuigreet
-  programs.tuigreet.enable = false;
+  # autologin vye
+  services.greetd.autologinUser = "vye";
 
   # minimal stack
   stack = {
