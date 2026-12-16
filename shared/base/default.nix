@@ -9,6 +9,7 @@
   imports = [
     ./autologin.nix
     ./backlight.nix
+    ./init.nix
     ./kernel.nix
     ./limine.nix
     ./man.nix
@@ -24,7 +25,6 @@
   ++ (with modules; [
     autologin
     chronyd
-    dinit
     fcron
     getty
     ntpdate
@@ -36,12 +36,6 @@
 
   # use busybox for coreutils
   programs.coreutils.package = pkgs.busybox;
-
-  # use dinit
-  dinit = {
-    enable = true;
-    userSupervisor.enable = true;
-  };
 
   # set cron implementation to fcron
   services.fcron.enable = true;

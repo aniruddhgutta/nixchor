@@ -57,6 +57,8 @@
         {
           hostname,
           system ? "x86_64-linux",
+          stack ? { },
+          init ? { },
           extraModules ? [ ],
         }:
         finix.lib.finixSystem {
@@ -65,6 +67,18 @@
           specialArgs = {
             inherit inputs;
             community = community-modules.nixosModules;
+
+            # module selections; specialArgs (not options) so they can drive imports
+            stack = {
+              devices = "udev";
+              session = "elogind";
+            }
+            // stack;
+            init = {
+              manager = "dinit";
+              pid1 = "self";
+            }
+            // init;
           };
 
           modules = [
@@ -92,6 +106,10 @@
         # laptop
         nixey = mkHost {
           hostname = "nixey";
+          stack = {
+            devices = "mdevd";
+            session = "seatd";
+          };
           extraModules = [
             ./shared/petrichor
             ./shared/flatpak.nix
@@ -102,6 +120,10 @@
         # homelab
         misato = mkHost {
           hostname = "misato";
+          stack = {
+            devices = "mdevd";
+            session = "none";
+          };
           extraModules = [
             ./shared/homelab
           ];

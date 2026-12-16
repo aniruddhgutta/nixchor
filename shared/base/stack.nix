@@ -1,6 +1,8 @@
 {
   config,
   lib,
+  modules,
+  stack,
   ...
 }:
 
@@ -17,6 +19,9 @@ let
   };
 in
 {
+  # the selection is a specialArg (see mkHost) so it can drive imports; options mirror it
+  imports = [ modules.${stack.devices} ];
+
   options.stack = {
     devices = lib.mkOption {
       type = lib.types.enum [
@@ -25,8 +30,9 @@ in
         "gardendevd"
         "keventd" # doesn't finish booting... ever
       ];
-      default = "udev";
-      description = "Device manager to use.";
+      default = stack.devices;
+      readOnly = true;
+      description = "Device manager in use (set per host in flake.nix).";
     };
 
     session = lib.mkOption {
@@ -36,8 +42,9 @@ in
         "seatd"
         "sessiond" # wip, not supported
       ];
-      default = "elogind";
-      description = "Session/seat manager to use.";
+      default = stack.session;
+      readOnly = true;
+      description = "Session/seat manager in use (set per host in flake.nix).";
     };
   };
 
@@ -50,19 +57,16 @@ in
       }
     ];
 
-    # set udev-implementation
-    services.udev.enable = cfg.devices == "udev";
-    services.mdevd.enable = cfg.devices == "mdevd";
-    services.gardendevd.enable = cfg.devices == "gardendevd";
-    services.keventd.enable = cfg.devices == "keventd";
+    # enable the selected device manager (only it is imported)
+    services.${stack.devices}.enable = true;
 
     # set session implementation
     services.elogind.enable = cfg.session == "elogind";
     services.sessiond.enable = cfg.session == "sessiond";
     services.seatd.enable = cfg.session == "seatd";
 
-    # required for graphical environments
-    services.mdevd.nlgroups = lib.mkIf (cfg.devices == "mdevd") 4;
+    # libudev clients (wlroots, libinput) need hotplug events; mdevd rebroadcasts them
+    providers.devices.forwardEvents = true;
 
     # handle cases which require logind:
     # add extra groups due to a lack of uaccess acls

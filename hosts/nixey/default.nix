@@ -50,12 +50,6 @@ in
   # autologin vye
   services.greetd.autologinUser = "vye";
 
-  # minimal stack
-  stack = {
-    devices = "mdevd";
-    session = "seatd";
-  };
-
   # add windows entry to limine
   programs.limine.extraEntries = lib.optionalString (config.fileSystems ? "/media/windows") ''
     /Windows 11
