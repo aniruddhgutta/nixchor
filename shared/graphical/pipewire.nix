@@ -54,9 +54,9 @@ in
   };
 
   # pipewire uses rtkit to aquire realtime priority
-  services = {
-    rtkit.enable = true;
-    rtkit.extraGroups = lib.optionals seatd [ seat ];
+  services.rtkit = {
+    enable = true;
+    extraGroups = lib.optionals seatd [ seat ];
   };
 
   # start pipewire as a user service
