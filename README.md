@@ -25,10 +25,10 @@ the original idea of user friendly, functional and clean dotfiles.
 | --------- | ------------------------------------------------------- |
 | init      | dinit                                                   |
 | boot      | limine (opt: secure-boot)                               |
-| coreutils | chimerautils                                            |
+| coreutils | busybox                                                 |
 | network   | iwd (opt: dhcpcd)                                       |
 | cron      | fcron                                                   |
-| logger    | sysklogd                                                |
+| logger    | s6                                                      |
 | session   | seatd                                                   |
 | device    | gardendevd                                              |
 | greeter   | tuigreet                                                |

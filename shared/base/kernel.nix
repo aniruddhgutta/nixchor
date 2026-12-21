@@ -6,7 +6,10 @@
 }:
 
 {
-  imports = [ modules.sysklogd ];
+  imports = with modules; [
+    s6-log
+    s6-socklog
+  ];
 
   # kernel
   boot = {
@@ -27,11 +30,8 @@
   };
 
   # enable logging
-  services.sysklogd = {
-    enable = true;
-    extraConfig = ''
-      rotate_size  1M
-      rotate_count 5
-    '';
+  services = {
+    s6-log.enable = true;
+    s6-socklog.enable = true;
   };
 }
