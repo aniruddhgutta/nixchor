@@ -19,6 +19,12 @@
       tailscale
     ]);
 
+  # bringup loopback device
+  providers.services.units.loopback = {
+    description = "loopback";
+    type.oneshot.command = "${config.programs.coreutils.package}/bin/ip link set lo up";
+  };
+
   # enable iwd
   services.iwd = {
     enable = true;

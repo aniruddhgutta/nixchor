@@ -91,7 +91,7 @@ daily driving a `finix`-`nixos` multi-boot install on my laptop.
 Some experiments I haven't gotten to yet:
 
 **NIX RELATED**
-- [x] try [generic-services](https://github.com/ginix-org/ginix) with `dinit`
+- [x] try [harmonix](https://github.com/harmonix-community/harmonix) with `dinit`
 - [ ] try [hjem](https://hjem.feel-co.org) for pure-nix dotfiles
 - [ ] configure [sops](https://github.com/mic92/sops-nix) for secrets management
 - [ ] explore overlays made by the [finix community](https://discord.gg/nVe5Zkaypg)

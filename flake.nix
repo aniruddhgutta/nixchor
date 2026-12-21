@@ -12,8 +12,8 @@
     };
 
     # ginix-related
-    finix.url = "github:ginix-org/ginix";
-    community-modules.url = "github:ginix-org/community-modules";
+    finix.url = "github:harmonix-community/harmonix";
+    community-modules.url = "github:harmonix-community/community-modules";
 
     # helix (fork)
     helix-fork = {
@@ -35,7 +35,7 @@
 
     # cedarlogic (fork)
     cedarlogic = {
-      url = "github:aniruddhgutta/CedarLogic";
+      url = "github:leviholliday/CedarLogic";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
