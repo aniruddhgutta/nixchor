@@ -37,6 +37,4 @@
       options = [ "rw" "uid=1000" "gid=100" "nofail" ];
     };
   };
-
-  swapDevices = [ { device = "/swap/swapfile"; } ];
 }

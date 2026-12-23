@@ -68,15 +68,6 @@ in
     ];
   };
 
-  boot.kernelParams = [
-    # use proper speaker layout
-    "snd_sof_intel_hda_generic.hda_model=alc287-yoga9-bass-spk-pin"
-
-    # enable hibernation
-    "resume=PARTUUID=966439a2-2851-49cb-9647-1194abf655ef"
-    "resume_offset=97106736"
-  ];
-
   # workaround for intel be200 not waking up from sleep
   # ref: https://ratatoskr.run/linux-pci/2026/07/17301729/t
   providers.services.units.pci-quirks = {
