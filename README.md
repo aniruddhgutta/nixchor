@@ -98,10 +98,10 @@ Some experiments I haven't gotten to yet:
 
 
 **KERNEL**
-- [ ] custom kernel
+- [x] custom kernel
 - [ ] modify acpi table to fix warnings and speedup boot
 - [ ] push coldplug to finish in the background ([ref](https://tangled.org/fixeq.dev/finixified/commit/a3fdf1e0db3e879127cc14d41247853ea7fcd69d))
-- [ ] go initrdless
+- [x] go initrdless
 - [ ] setup hibernation with `zzz`
 
 

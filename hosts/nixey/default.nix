@@ -18,6 +18,7 @@ in
   imports = [
     ./hardware-configuration.nix
     ./packages.nix
+    ./kernel
 
     modules.zzz
     community.intel-lpmd
@@ -57,67 +58,32 @@ in
       entry: Windows Boot Manager
   '';
 
-  # configure intel hardware
-  hardware = {
-    # enable microcode upates
-    cpu.intel.updateMicrocode = true;
-
-    # arc-igpu
-    graphics = {
-      enable = true;
-      extraPackages = with pkgs; [
-        intel-media-driver
-        intel-compute-runtime
-        vpl-gpu-rt
-      ];
-    };
-  };
-
-  # use proper speaker layout
-  programs.modprobe.extraConfig = ''
-    options snd-sof-intel-hda-generic hda_model=alc287-yoga9-bass-spk-pin
-  '';
-
-  boot = {
-    # use 6.12-lts kernel to fix freezes
-    # ref: https://gist.github.com/Blizzke/9bfc3efd835dd607df39cee9cdd7205c
-    kernelPackages = pkgs.linuxPackages_6_12;
-
-    kernelParams = [
-      # force xe driver
-      "i915.force_probe=!7d51"
-      "xe.force_probe=7d51"
-
-      # enable psr
-      "xe.enable_psr=1"
-
-      # enable hibernation
-      "resume=PARTUUID=966439a2-2851-49cb-9647-1194abf655ef"
-      "resume_offset=97106736"
+  # configure arc-igpu
+  hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      intel-media-driver
+      intel-compute-runtime
+      vpl-gpu-rt
     ];
   };
 
-  providers.services.units.pci-quirks = {
-    description = "pci quirks (replaces udev rules)";
-    requires = config.providers.devices.lib.upTo "settled";
-    type.oneshot.command = "${pkgs.writeShellScript "pci-quirks" ''
-      # drop the unused O2 Micro SD reader (57:00.0):
-      # sdhci-pci keeps it and root port 1c.0 in D0 even with no card,
-      # which blocks deep package c-states
-      echo 1 > /sys/bus/pci/devices/0000:57:00.0/remove
+  boot.kernelParams = [
+    # use proper speaker layout
+    "snd_sof_intel_hda_generic.hda_model=alc287-yoga9-bass-spk-pin"
 
-      # workaround for intel be200 not waking up from sleep
-      # ref: https://ratatoskr.run/linux-pci/2026/07/17301729/t
+    # enable hibernation
+    "resume=PARTUUID=966439a2-2851-49cb-9647-1194abf655ef"
+    "resume_offset=97106736"
+  ];
+
+  # workaround for intel be200 not waking up from sleep
+  # ref: https://ratatoskr.run/linux-pci/2026/07/17301729/t
+  providers.services.units.pci-quirks = {
+    description = "be200-sleep-fix (replaces udev rules)";
+    requires = config.providers.devices.lib.upTo "settled";
+    type.oneshot.command = "${pkgs.writeShellScript "be200-sleep-fix" ''
       echo 0 > /sys/bus/pci/devices/0000:01:00.0/d3cold_allowed
     ''}";
   };
-
-  # (for testing various freeze-related solutions)
-  # programs.modprobe.blacklist = [ "iwlwifi" ];
-  # environment.systemPackages = with pkgs; [
-  #   linuxKernel.packages.linux_6_12.turbostat
-  #   pciutils
-  #   perf
-  #   psmisc
-  # ];
 }
