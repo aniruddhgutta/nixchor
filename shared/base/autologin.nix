@@ -1,4 +1,5 @@
 {
+  modules,
   config,
   lib,
   pkgs,
@@ -6,13 +7,14 @@
 }:
 
 {
-  # enable autologin
+  imports = [ modules.autologin ];
+
   services.autologin = lib.mkIf (!config.programs.tuigreet.enable) {
     enable = true;
     user = "vye";
     command = lib.mkDefault (
       pkgs.writeShellScript "autologin.sh" ''
-        exec ${lib.getExe pkgs.yash} -l
+        exec ${lib.getExe config.users.defaultUserShell} -l
       ''
     );
   };
