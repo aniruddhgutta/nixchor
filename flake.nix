@@ -129,7 +129,6 @@
           ];
         };
 
-        # unused - plymouth, kakoune, gaming
       };
     };
 

@@ -1,17 +1,10 @@
 {
-  modules,
   lib,
   pkgs,
   ...
 }:
 
 {
-  imports = with modules; [
-    s6-log
-    s6-socklog
-  ];
-
-  # kernel
   boot = {
     kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
     kernelParams = [
@@ -23,15 +16,6 @@
       "vt.default_grn=20,105,170,190,138,162,156,201,55,134,184,197,164,174,180,238"
       "vt.default_blu=22,125,158,165,198,212,160,204,68,155,168,160,222,206,184,238"
     ];
-
-    # rescue
     kernel.sysctl."kernel.sysrq" = 1;
-    initrd.emergencyAccess = lib.mkDefault true;
-  };
-
-  # enable logging
-  services = {
-    s6-log.enable = true;
-    s6-socklog.enable = true;
   };
 }
