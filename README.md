@@ -27,10 +27,10 @@ the original idea of user friendly, functional and clean dotfiles.
 | boot      | limine (opt: secure-boot)                               |
 | coreutils | busybox                                                 |
 | network   | iwd (opt: dhcpcd)                                       |
-| cron      | fcron                                                   |
-| logger    | s6                                                      |
+| cron      | opt: cron                                               |
+| logger    | sysklod                                                 |
 | session   | seatd                                                   |
-| device    | gardendevd                                              |
+| device    | mdevd                                                   |
 | greeter   | tuigreet                                                |
 | container | docker (WIP)                                            |
 
@@ -100,7 +100,6 @@ Some experiments I haven't gotten to yet:
 **KERNEL**
 - [x] custom kernel
 - [ ] modify acpi table to fix warnings and speedup boot
-- [ ] push coldplug to finish in the background ([ref](https://tangled.org/fixeq.dev/finixified/commit/a3fdf1e0db3e879127cc14d41247853ea7fcd69d))
 - [x] go initrdless
 - [ ] setup hibernation with `zzz`
 
