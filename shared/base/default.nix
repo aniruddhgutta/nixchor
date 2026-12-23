@@ -23,12 +23,8 @@
   ]
   # note: overlays are imported in nix.nix
   ++ (with modules; [
-    autologin
-    chronyd
-    fcron
     getty
     ntpdate
-    tuigreet
   ]);
 
   # set timezone
@@ -37,12 +33,9 @@
   # use busybox for coreutils
   programs.coreutils.package = pkgs.busybox;
 
-  # set cron implementation to fcron
-  services.fcron.enable = true;
+  # enable finit's getty
+  services.getty.enable = true;
 
   # run ntpd at startup
   services.ntpdate.enable = true;
-
-  # enable finit's getty
-  services.getty.enable = true;
 }

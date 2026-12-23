@@ -73,12 +73,6 @@
     ];
   };
 
-  # enable nh and nh-clean
-  programs.nh = {
-    enable = true;
-    clean = {
-      enable = true;
-      extraArgs = "--keep 10 --keep-since 3d";
-    };
-  };
+  # enable nh
+  programs.nh.enable = true;
 }

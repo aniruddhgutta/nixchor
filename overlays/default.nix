@@ -2,6 +2,7 @@ inputs: with inputs; [
   (import ./trim-bibata.nix)
   (import ./trim-iosevka.nix)
   (import ./nautilus-gstreamer.nix)
+  (import ./cron-vim.nix)
   (import ./htop-vim.nix)
   (import ./intel-lpmd-arrowlake-h.nix)
 

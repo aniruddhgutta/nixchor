@@ -1,15 +1,23 @@
-{ ... }:
+{
+  modules,
+  pkgs,
+  ...
+}:
 
 {
   imports = [
+    modules.cron
+
     ./containers.nix
     ./openssh.nix
     ./services.nix
   ];
 
-  # TODO: check if needed
-  # disable sleep when closed
-  # services.logind.settings.Login.HandleLidSwitch = "ignore";
+  # enable cron
+  services.cron = {
+    enable = true;
+    package = pkgs.cron;
+  };
 
   # enable tailscale
   services.tailscale.enable = true;
