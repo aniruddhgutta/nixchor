@@ -25,6 +25,7 @@
   ++ (with modules; [
     getty
     ntpdate
+    sysklogd
   ]);
 
   # set timezone
@@ -38,4 +39,7 @@
 
   # run ntpd at startup
   services.ntpdate.enable = true;
+
+  # enable sysklogd
+  services.sysklogd.enable = true;
 }
