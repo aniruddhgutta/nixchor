@@ -11,8 +11,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # ginix-related
-    finix.url = "github:harmonix-community/harmonix";
+    # harmonix-related
+    harmonix.url = "github:harmonix-community/harmonix";
     community-modules.url = "github:harmonix-community/community-modules";
 
     # helix (fork)
@@ -38,16 +38,13 @@
       url = "github:leviholliday/CedarLogic";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    # macos inspired plymouth theme
-    # finix-plymouth.url = "github:aniruddhgutta/finix-plymouth";
   };
 
   outputs =
     inputs@{
       self,
       nixpkgs,
-      finix,
+      harmonix,
       community-modules,
       ...
     }:
@@ -61,7 +58,7 @@
           init ? { },
           extraModules ? [ ],
         }:
-        finix.lib.finixSystem {
+        harmonix.lib.harmonixSystem {
           inherit (nixpkgs) lib;
 
           specialArgs = {
@@ -70,8 +67,8 @@
 
             # module selections; specialArgs (not options) so they can drive imports
             stack = {
-              devices = "udev";
-              session = "elogind";
+              devices = "mdevd";
+              session = "none";
             }
             // stack;
             init = {
@@ -106,10 +103,7 @@
         # laptop
         nixey = mkHost {
           hostname = "nixey";
-          stack = {
-            devices = "mdevd";
-            session = "seatd";
-          };
+          stack.session = "seatd";
           extraModules = [
             ./shared/petrichor
             ./shared/flatpak.nix
@@ -120,10 +114,6 @@
         # homelab
         misato = mkHost {
           hostname = "misato";
-          stack = {
-            devices = "mdevd";
-            session = "none";
-          };
           extraModules = [
             ./shared/homelab
           ];

@@ -30,7 +30,7 @@ in
         "openrc"
         "systemd"
         "perp" # needs pid1 = sinit/nxinit
-        "finix-rc" # needs pid1 = sinit/nxinit
+        "harmonix-rc" # needs pid1 = sinit/nxinit
       ];
       default = init.manager;
       readOnly = true;

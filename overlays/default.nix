@@ -17,6 +17,5 @@ inputs: with inputs; [
 
   # dropped:
   # (import ./sushi-heif.nix)        # time taking
-  # chimerautils.overlays.default    # still not fledged out
-  # finix-plymouth.overlays.default  # fairly useless
+  # chimerautils.overlays.default    # still not fleshed out
 ]

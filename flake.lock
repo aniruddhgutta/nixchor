@@ -56,13 +56,13 @@
         "type": "github"
       }
     },
-    "finix": {
+    "harmonix": {
       "locked": {
-        "lastModified": 1797716066,
-        "narHash": "sha256-FzB5T/QnKM7X/flNl82diQgb2zIJkaSFP5wX2nMZOZA=",
+        "lastModified": 1798118035,
+        "narHash": "sha256-eoKMCWtLJsxCvCcRHSqzR/knrVQq6SVlSNao+d8NZ64=",
         "owner": "harmonix-community",
         "repo": "harmonix",
-        "rev": "8f88334beb136e47acd20288f05026fc0029c9c9",
+        "rev": "aeca934d93231a217c53a77de78223b991abfdd0",
         "type": "github"
       },
       "original": {
@@ -166,7 +166,7 @@
         "cedarlogic": "cedarlogic",
         "community-modules": "community-modules",
         "davinci": "davinci",
-        "finix": "finix",
+        "harmonix": "harmonix",
         "helium": "helium",
         "helix-fork": "helix-fork",
         "nix-index-database": "nix-index-database",

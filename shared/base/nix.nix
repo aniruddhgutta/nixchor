@@ -34,11 +34,11 @@
 
       # enable cachix
       substituters = [
-        "https://finix.cachix.org"
+        "https://ginix.cachix.org"
         "https://nix-community.cachix.org"
       ];
       trusted-public-keys = [
-        "finix.cachix.org-1:0ejikHDeCp0UErsduUUHcg9IJczY2/h2e5132Z/As/c="
+        "ginix.cachix.org-1:a3ZX0PmrMal5oRXP0U10n9h/Fvhdrz5pcpL6ApmX7Yg="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
 
