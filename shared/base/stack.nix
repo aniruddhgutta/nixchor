@@ -74,7 +74,6 @@ in
       seat
       "audio"
       "video"
-      "input"
     ];
 
     # allow no-password usage for few commands

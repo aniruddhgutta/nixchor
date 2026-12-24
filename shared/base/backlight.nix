@@ -25,7 +25,10 @@ in
   imports = [ modules.brightnessctl ];
 
   # enable brightnessctl
-  programs.brightnessctl.enable = true;
+  programs.brightnessctl = {
+    enable = true;
+    ledGroup = "video";
+  };
 
   # restore brightness
   providers.services.units = {
