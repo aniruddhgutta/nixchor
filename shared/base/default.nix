@@ -34,8 +34,13 @@
   # use busybox for coreutils
   programs.coreutils.package = pkgs.busybox;
 
-  # enable finit's getty
-  services.getty.enable = true;
+  # enable getty (busybox)
+  services.getty = {
+    enable = true;
+    package = pkgs.busybox // { meta.mainProgram = "getty"; };
+    args = "busybox";
+    ttys = [ "tty1" "tty2" "tty3" ];
+  };
 
   # run ntpd at startup
   services.ntpdate.enable = true;
