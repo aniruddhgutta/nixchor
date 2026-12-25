@@ -4,7 +4,6 @@ inputs: with inputs; [
   (import ./nautilus-gstreamer.nix)
   (import ./cron-vim.nix)
   (import ./htop-vim.nix)
-  (import ./intel-lpmd-arrowlake-h.nix)
 
   # adds packages from overlays to systemPackages
   nix-index-database.overlays.nix-index

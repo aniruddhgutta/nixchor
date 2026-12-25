@@ -22,11 +22,11 @@
     },
     "community-modules": {
       "locked": {
-        "lastModified": 1797532076,
-        "narHash": "sha256-tip7G63pMDBHk+MqZXjzeTrq0gxhlmzejvfBcWWb/z8=",
+        "lastModified": 1797848270,
+        "narHash": "sha256-sjvdVq65MU6vMZNxDTUBLgscXREYZqvPQSTHXAuZViY=",
         "owner": "harmonix-community",
         "repo": "community-modules",
-        "rev": "5f675ee6631eb63307b59bad029d338c5589d80d",
+        "rev": "a3525af3e4c0cc438927cc2ece3f5363ebbf31cc",
         "type": "github"
       },
       "original": {

@@ -1,6 +1,5 @@
 {
   modules,
-  community,
   config,
   lib,
   pkgs,
@@ -21,7 +20,6 @@ in
     ./kernel
 
     modules.zzz
-    community.intel-lpmd
   ];
 
   # TODO: disable services from starting on boot (tailscale, bluetoothd)
@@ -29,7 +27,6 @@ in
   # services = {
   #   bluetooth.enable = true;
   #   tailscale.enable = true;
-  #   intel-lpmd.enable = true;
   # };
 
   # enable zzz
