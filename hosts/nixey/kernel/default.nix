@@ -24,24 +24,16 @@ let
     cp ${pkgs.microcode-intel.src}/intel-ucode/06-c5-02 $o/intel-ucode/
   '';
 
-  initramfsList = pkgs.writeText "initramfs.list" ''
-    dir /dev 0755 0 0
-    nod /dev/console 0600 0 0 c 5 1
-    dir /root 0700 0 0
-    dir /kernel 0755 0 0
-    dir /kernel/firmware 0755 0 0
-    dir /kernel/firmware/acpi 0755 0 0
-    file /kernel/firmware/acpi/xh.aml ${./xh.aml} 0644 0 0
-  '';
-
   kernel =
     ((pkgs.linuxManualConfig.override { stdenv = llvm.stdenv; }) {
       inherit (stock) version src modDirVersion;
       configfile = ./config;
     }).overrideAttrs
       (o: {
-        postPatch = (o.postPatch or "") + "cp -r ${kfw}/firmware-extra firmware-extra\n";
-        postConfigure = (o.postConfigure or "") + "cp ${initramfsList} $buildRoot/initramfs.list\n";
+        postPatch = (o.postPatch or "") + ''
+          cp -r ${kfw}/firmware-extra firmware-extra
+          cp ${./acpi.cpio} acpi.cpio
+        '';
 
         # CONFIG_MODULES=n: stub tree so harmonix's aggregateModules/depmod has a kernel version dir
         postInstall = (o.postInstall or "") + ''
