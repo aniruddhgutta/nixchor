@@ -38,7 +38,7 @@
     enable = true;
     ttys = [ "tty1" "tty2" "tty3" "tty4" ];
     autologinUser = "vye";
-    extraArgs = [ "--noissue" ];
+    extraArgs = [ "--noissue" "--skip-login" "--nonewline" ];
     args = { device, login, autologin, extraArgs }:
       [ "--login-program" login ]
       ++ lib.optionals (autologin != null) [ "--autologin" autologin ]
