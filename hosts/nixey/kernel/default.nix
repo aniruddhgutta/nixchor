@@ -54,4 +54,5 @@ in
 {
   boot.kernelPackages = pkgs.linuxPackagesFor kernel;
   boot.initrd.enable = false;
+  programs.modprobe.enable = false;
 }
