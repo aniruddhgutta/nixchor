@@ -52,7 +52,15 @@ let
       });
 in
 {
-  boot.kernelPackages = pkgs.linuxPackagesFor kernel;
-  boot.initrd.enable = false;
+  boot = {
+    # custom kernel (initrd-less)
+    kernelPackages = pkgs.linuxPackagesFor kernel;
+    initrd.enable = false;
+
+    # silent boot to desktop
+    kernelParams = [ "quiet" "loglevel=0" "vt.global_cursor_default=0" ];
+  };
+
+  # disable modprobe altogether
   programs.modprobe.enable = false;
 }

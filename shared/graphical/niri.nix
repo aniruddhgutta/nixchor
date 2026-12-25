@@ -9,13 +9,11 @@
 {
   imports = [
     ./pipewire.nix
-    ./tuigreet.nix
     ./xdg.nix
   ]
   ++ (with modules; [
     niri
     xwayland-satellite
-    autologin
   ]);
 
   # enable niri with xwayland-satellite

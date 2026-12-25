@@ -7,7 +7,6 @@
 
 {
   imports = [
-    ./autologin.nix
     ./backlight.nix
     ./init.nix
     ./kernel.nix
@@ -34,12 +33,17 @@
   # use busybox for coreutils
   programs.coreutils.package = pkgs.busybox;
 
-  # enable getty (busybox)
+  # enable agetty
   services.getty = {
     enable = true;
-    package = pkgs.busybox // { meta.mainProgram = "getty"; };
-    args = "busybox";
-    ttys = [ "tty1" "tty2" "tty3" ];
+    ttys = [ "tty1" "tty2" "tty3" "tty4" ];
+    autologinUser = "vye";
+    extraArgs = [ "--noissue" ];
+    args = { device, login, autologin, extraArgs }:
+      [ "--login-program" login ]
+      ++ lib.optionals (autologin != null) [ "--autologin" autologin ]
+      ++ extraArgs
+      ++ [ device "linux" ];
   };
 
   # run ntpd at startup

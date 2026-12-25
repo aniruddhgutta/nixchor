@@ -45,9 +45,6 @@ in
     ];
   };
 
-  # autologin vye
-  services.greetd.autologinUser = "vye";
-
   # add windows entry to limine
   programs.limine.extraEntries = lib.optionalString (config.fileSystems ? "/media/windows") ''
     /Windows 11
