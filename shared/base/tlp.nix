@@ -33,5 +33,5 @@
     args = [ m ];
     groups = [ "wheel" ];
     requirePassword = false;
-  }) [ "performance" "balanced" "power-saver" "ac" "bat" ];
+  }) [ "performance" "balanced" "power-saver" "ac" "bat" "sav" ];
 }

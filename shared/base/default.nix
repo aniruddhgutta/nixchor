@@ -51,4 +51,12 @@
 
   # enable sysklogd
   services.sysklogd.enable = true;
+
+  # reboot/poweroff without password
+  providers.privileges.rules = map (m: {
+    command = "initctl";
+    args = [ m ];
+    groups = [ "wheel" ];
+    requirePassword = false;
+  }) [ "poweroff" "reboot" "halt" ];
 }
