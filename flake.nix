@@ -66,8 +66,8 @@
 
             # init + service manager
             providers = {
-              services = "dinit";
-              init = "self";
+              services = "perp";
+              init = "sinit";
             }
             // providers;
           };
