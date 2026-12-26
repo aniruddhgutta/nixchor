@@ -7,13 +7,10 @@
 }:
 
 {
-  imports =
-    (with modules; [
-      iwd
-      bluetooth
-      nftables
-    ])
-    ++ [community.tailscale];
+  imports = with modules; [
+    iwd
+    bluetooth
+  ];
 
   # bringup loopback device
   providers.services.units.loopback = {
@@ -40,16 +37,4 @@
       Experimental = true;
     };
   };
-
-  # configure tailscale
-  services.tailscale = {
-    enable = lib.mkDefault false;
-    authKeyFile = "/etc/tailscale-key";
-    extraUpFlags = [ "--ssh" ];
-    extraDaemonFlags = [ "--no-logs-no-support" ];
-  };
-
-  # allow tailnet peers to reach any port on this machine
-  providers.firewall.backend = "nftables";
-  services.nftables.trustedInterfaces = [ config.services.tailscale.interfaceName ];
 }

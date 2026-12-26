@@ -17,6 +17,7 @@
     ./packages.nix
     ./security.nix
     ./providers.nix
+    ./tailscale.nix
     ./tlp.nix
     ./users.nix
   ]
