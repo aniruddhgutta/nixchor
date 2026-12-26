@@ -1,8 +1,6 @@
 {
   config,
-  modules,
   community,
-  lib,
   pkgs,
   ...
 }:
@@ -10,16 +8,9 @@
 let
   pw = config.programs.pipewire;
   svc = command: { type.service.command = command; };
-
-  # seatd related helpers
-  seatd = config.stack.session == "seatd";
-  seat = config.services.seatd.group;
 in
 {
-  imports = [
-    community.pipewire
-    modules.rtkit
-  ];
+  imports = [ community.pipewire ];
 
   # configure pipewire
   programs.pipewire = {
@@ -51,12 +42,6 @@ in
         "bluez5.roles" = [ "a2dp_sink" "a2dp_source" ];
       };
     };
-  };
-
-  # pipewire uses rtkit to aquire realtime priority
-  services.rtkit = {
-    enable = true;
-    extraGroups = lib.optionals seatd [ seat ];
   };
 
   # start pipewire as a user service

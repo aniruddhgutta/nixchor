@@ -8,7 +8,6 @@
 {
   imports = [
     ./backlight.nix
-    ./init.nix
     ./kernel.nix
     ./limine.nix
     ./man.nix
@@ -16,13 +15,14 @@
     ./nix.nix
     ./packages.nix
     ./security.nix
-    ./stack.nix
+    ./providers.nix
     ./tlp.nix
     ./users.nix
   ]
   # note: overlays are imported in nix.nix
   ++ (with modules; [
     getty
+    mdevd
     ntpdate
     sysklogd
   ]);
@@ -45,6 +45,10 @@
       ++ extraArgs
       ++ [ device "linux" ];
   };
+
+  # enable mdevd
+  services.mdevd.enable = true;
+  providers.devices.forwardEvents = true;
 
   # run ntpd at startup
   services.ntpdate.enable = true;

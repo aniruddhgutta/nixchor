@@ -1,22 +1,16 @@
 {
   community,
-  lib,
   config,
   ...
 }:
 
-let
-  # seatd related helpers
-  seatd = config.stack.session == "seatd";
-  seat = config.services.seatd.group;
-in
 {
   imports = [ community.flatpak ];
 
   services.flatpak = {
     enable = true;
     uninstallUnmanaged = true;
-    extraGroups = lib.optionals seatd [ seat ];
+    extraGroups = [ config.services.seatd.group ];
 
     packages = [
       "com.github.tchx84.Flatseal"

@@ -1,5 +1,6 @@
 {
   modules,
+  providers,
   lib,
   ...
 }:
@@ -22,7 +23,8 @@ in
 
   # silent boot to desktop
   boot.kernelParams = [ "quiet" "loglevel=0" "vt.global_cursor_default=0" "console=tty12" ];
-  providers.services.pid1.exec = lib.mkAfter [ "-q" ];  # dinit
+  providers.services.pid1.exec = lib.mkAfter
+    (lib.optionals (providers.services == "dinit") [ "-q" ]);
 
   # enable zzz
   programs.zzz.enable = true;

@@ -54,8 +54,7 @@
         {
           hostname,
           system ? "x86_64-linux",
-          stack ? { },
-          init ? { },
+          providers ? { },
           extraModules ? [ ],
         }:
         harmonix.lib.harmonixSystem {
@@ -65,17 +64,12 @@
             inherit inputs;
             community = community-modules.nixosModules;
 
-            # module selections; specialArgs (not options) so they can drive imports
-            stack = {
-              devices = "mdevd";
-              session = "none";
+            # init + service manager
+            providers = {
+              services = "dinit";
+              init = "self";
             }
-            // stack;
-            init = {
-              manager = "dinit";
-              pid1 = "self";
-            }
-            // init;
+            // providers;
           };
 
           modules = [
@@ -103,7 +97,6 @@
         # laptop
         nixey = mkHost {
           hostname = "nixey";
-          stack.session = "seatd";
           extraModules = [
             ./shared/petrichor
             ./shared/flatpak.nix
