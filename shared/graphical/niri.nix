@@ -22,9 +22,7 @@
     xwayland-satellite.enable = true;
   };
 
-  # enable dbus
-  services.dbus.enable = true;
-
+  # NOTE: dbus is enabled by polkit
   # enable seatd
   services.seatd.enable = true;
   users.users.vye.extraGroups = [ config.services.seatd.group "audio" "video" ];

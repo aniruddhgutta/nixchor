@@ -14,10 +14,7 @@
       bluetooth
       nftables
     ])
-    ++ (with community; [
-      cloudflare-warp
-      tailscale
-    ]);
+    ++ (community.tailscale);
 
   # bringup loopback device
   providers.services.units.loopback = {
@@ -56,10 +53,4 @@
   # allow tailnet peers to reach any port on this machine
   providers.firewall.backend = "nftables";
   services.nftables.trustedInterfaces = [ config.services.tailscale.interfaceName ];
-
-  # enable cloudflare warp
-  services.cloudflare-warp = {
-    enable = lib.mkDefault false;
-    package = pkgs.cloudflare-warp.override { headless = true; };
-  };
 }
