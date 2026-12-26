@@ -13,6 +13,7 @@
     ./man.nix
     ./networking.nix
     ./nix.nix
+    ./nopasswd.nix
     ./packages.nix
     ./security.nix
     ./providers.nix
@@ -57,10 +58,5 @@
   services.sysklogd.enable = true;
 
   # reboot/poweroff without password
-  providers.privileges.rules = map (m: {
-    command = "initctl";
-    args = [ m ];
-    groups = [ "wheel" ];
-    requirePassword = false;
-  }) [ "poweroff" "reboot" "halt" ];
+  nopasswd = map (m: [ "initctl" m ]) [ "poweroff" "reboot" "halt" ];
 }

@@ -45,10 +45,5 @@ in
   };
 
   # use usque without a password
-  providers.privileges.rules = map (a: {
-    command = "initctl";
-    args = [ a "usque" ];
-    groups = [ "wheel" ];
-    requirePassword = false;
-  }) [ "start" "status" "stop" "reload" "restart" ];
+  nopasswd = map (a: [ "initctl" a "usque" ]) [ "start" "status" "stop" "reload" "restart" ];
 }

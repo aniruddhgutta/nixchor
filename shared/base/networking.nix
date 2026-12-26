@@ -3,7 +3,6 @@
   community,
   config,
   lib,
-  pkgs,
   ...
 }:
 
@@ -14,7 +13,7 @@
       bluetooth
       nftables
     ])
-    ++ (community.tailscale);
+    ++ [community.tailscale];
 
   # bringup loopback device
   providers.services.units.loopback = {

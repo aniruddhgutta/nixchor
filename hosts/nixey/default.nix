@@ -5,13 +5,6 @@
   ...
 }:
 
-let
-  nopass = cmd: {
-    command = cmd;
-    groups = [ "wheel" ];
-    requirePassword = false;
-  };
-in
 {
   imports = [
     ./hardware-configuration.nix
@@ -28,19 +21,10 @@ in
 
   # enable zzz
   programs.zzz.enable = true;
-  providers = {
-    resumeAndSuspend.backend = "zzz";
-    privileges.rules = [
-      # use zzz without a password
-      (nopass "zzz")
-      (nopass "ZZZ")
+  providers.resumeAndSuspend.backend = "zzz";
 
-      # change conservation mode without a password
-      ((nopass "tee") // {
-        args = [ "/sys/bus/platform/devices/VPC2004:00/conservation_mode" ];
-      })
-    ];
-  };
+  # password-less power-management
+  nopasswd = [ [ "poweroff" ] [ "reboot" ] [ "zzz" ] [ "ZZZ" ] ];
 
   # TODO: disable services from starting on boot (tailscale, bluetoothd)
   # enable services
