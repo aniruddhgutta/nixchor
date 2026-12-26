@@ -99,7 +99,7 @@ Some experiments I haven't gotten to yet:
 
 **KERNEL**
 - [x] custom kernel
-- [ ] modify acpi table to fix warnings and speedup boot
+- [x] modify acpi table to fix warnings and speedup boot
 - [x] go initrdless
 - [ ] setup hibernation with `zzz`
 
