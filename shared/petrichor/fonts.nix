@@ -13,7 +13,7 @@
       noto-fonts-color-emoji
 
       # monospace
-      iosevka
+      iosevka-slim
       nerd-fonts.symbols-only
     ];
 
