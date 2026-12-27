@@ -17,19 +17,19 @@
 
     # helix (fork)
     helix-fork = {
-      url = "github:aniruddhgutta/helix/custom";
+      url = "git+https://tangled.org/oceanicc.tngl.sh/helix?ref=custom&shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # helium (prebuilt)
     helium = {
-      url = "github:aniruddhgutta/helium-nix";
+      url = "git+https://tangled.org/oceanicc.tngl.sh/helium-nix?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # davinci-resolve-studio (prebuilt)
     davinci = {
-      url = "github:aniruddhgutta/davinci-nix";
+      url = "git+https://tangled.org/oceanicc.tngl.sh/davinci-nix?shallow=1";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

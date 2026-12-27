@@ -45,15 +45,16 @@
       "locked": {
         "lastModified": 1796986241,
         "narHash": "sha256-Dh1KN4smLXuJT5qBO5hRbernh5ljtEnHpOHq9m1F5G0=",
-        "owner": "aniruddhgutta",
-        "repo": "davinci-nix",
+        "ref": "refs/heads/main",
         "rev": "c21e31c787075799637992d2e0f2a7519f2e764d",
-        "type": "github"
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/davinci-nix"
       },
       "original": {
-        "owner": "aniruddhgutta",
-        "repo": "davinci-nix",
-        "type": "github"
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/davinci-nix"
       }
     },
     "harmonix": {
@@ -80,15 +81,16 @@
       "locked": {
         "lastModified": 1797595653,
         "narHash": "sha256-+gCKb+/jxIVg8Fu15EhX9xe7e3/EdUplp9HH9lch6Hg=",
-        "owner": "aniruddhgutta",
-        "repo": "helium-nix",
+        "ref": "refs/heads/main",
         "rev": "45fbd95c8ed9247f4ddc62f978f0774642b13365",
-        "type": "github"
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/helium-nix"
       },
       "original": {
-        "owner": "aniruddhgutta",
-        "repo": "helium-nix",
-        "type": "github"
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/helium-nix"
       }
     },
     "helix-fork": {
@@ -100,16 +102,17 @@
       "locked": {
         "lastModified": 1797083474,
         "narHash": "sha256-aKF04vaj+s5prEokv9pwley8rFkJ1ZnIjBIJfMSxUAM=",
-        "owner": "aniruddhgutta",
-        "repo": "helix",
+        "ref": "custom",
         "rev": "2280b82aaefa651253365538037d2e05ef5bcbe1",
-        "type": "github"
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/helix"
       },
       "original": {
-        "owner": "aniruddhgutta",
         "ref": "custom",
-        "repo": "helix",
-        "type": "github"
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/helix"
       }
     },
     "nix-index-database": {
