@@ -2,14 +2,15 @@
 
 to be deterministic or imperative, that is the question.
 
-**nixchor** is a [finix](https://github.com/finix-community/finix)-based fork of
-[petrichor](https://codeberg.org/oceanicc/petrichor) which (hopefully) sticks to
-the original idea of user friendly, functional and clean dotfiles.
+**nixchor** is a
+[harmonix](https://github.com/harmonix-community/harmonix)-based fork of
+[petrichor](https://tangled.org/oceanicc.tngl.sh/petrichor) which (hopefully)
+sticks to the original idea of user friendly, functional and clean dotfiles.
 
 - Why? Because nix is an AWESOME packaging method, and its declarative nature is
   a nice addon.
-- Why finix? One of the biggest weaknesses of `nixos` has always been it's
-  imperative module imports. Finix solves that by leaving everything opt-out,
+- Why harmonix? One of the biggest weaknesses of `nixos` has always been it's
+  imperative module imports. Harmonix solves that by leaving everything opt-out,
   and providing abstractions for common modules such as `firewalls` and `inits`.
 - `petrichor` will still remain installable by (WIP) setup scripts.
 
@@ -23,7 +24,7 @@ the original idea of user friendly, functional and clean dotfiles.
 
 | nixchor   | utils                                                   |
 | --------- | ------------------------------------------------------- |
-| init      | dinit                                                   |
+| init      | sinit + perp                                            |
 | boot      | limine (opt: secure-boot)                               |
 | coreutils | busybox                                                 |
 | network   | iwd (opt: dhcpcd)                                       |
@@ -35,11 +36,11 @@ the original idea of user friendly, functional and clean dotfiles.
 | container | docker (WIP)                                            |
 
 > [!NOTE]
-> Session and device options are defined in `base/stack.nix` and can be
-> configured with:
-> `stack.devices = <device manager` and `stack.session = <session>`
+> Init and service manager options are defined in `base/providers.nix` and can
+> be configured with the following specialArg in flake.nix (mkHost):
+> `providers.services = <service manager` and `providers.init = <init>`
 >
-> Defaults: `eudev` and `elogind`
+> Defaults: `init` and `perp`
 
 ---
 
@@ -54,23 +55,23 @@ For `misato` (my homelabs):
 ## Installation
 
 The recommended installation method according to the
-[wiki](https://finix-community.github.io/finix) is to bootstrap it from a
+[wiki](https://harmonix-community.github.io/harmonix/) is to bootstrap it from a
 `nixos` image or use their experimental
-[graphical installer](https://github.com/finix-community/installer).
+[graphical installer](https://github.com/harmonix-community/installer).
 
-An existing `nixos` installation can also be converted to a `finix` install by
-following the [configuration](https://finix-community.github.io/finix/installation.html#configuration)
+An existing `nixos` installation can also be converted to a `harmonix` install
+by following the [configuration](https://harmonix-community.github.io/harmonix/installation.html#configuration)
 section on the installation page of the wiki, and building a new _bootable_
 generation (eg: `nh os boot .`), but isn't recommended by the community due to
 messy issues which can arise. However I haven't observed any myself when I was
-daily driving a `finix`-`nixos` multi-boot install on my laptop.
+daily driving a `harmonix`-`nixos` multi-boot install on my laptop.
 
 ---
 
 ## Secure-boot instructions
 
 - Reboot into firmware and clear the Secure Boot keys ("Reset to Setup Mode" /
-  "Clear all keys", not "restore factory defaults"), then boot back into Finix
+  "Clear all keys", not "restore factory defaults"), then boot back into harmonix
 - Confirm `doas sbctl status | grep 'Setup Mode'` says `Enabled`
 - Rebuild with `nixos-rebuild boot --sudo --flake .` (Important: `boot`, not
   `switch`). Limine's install hook generates the keys, enrolls them
@@ -94,7 +95,8 @@ Some experiments I haven't gotten to yet:
 - [x] try [harmonix](https://github.com/harmonix-community/harmonix) with `dinit`
 - [ ] try [hjem](https://hjem.feel-co.org) for pure-nix dotfiles
 - [ ] configure [sops](https://github.com/mic92/sops-nix) for secrets management
-- [ ] explore overlays made by the [finix community](https://discord.gg/nVe5Zkaypg)
+- [ ] explore overlays made by the [finix](https://discord.gg/nVe5Zkaypg)
+      and [harmonix](https://discord.gg/Wcssg9yMPy) communities
 
 
 **KERNEL**
