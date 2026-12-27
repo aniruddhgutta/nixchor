@@ -20,6 +20,27 @@
         "type": "github"
       }
     },
+    "chimerautils": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798457493,
+        "narHash": "sha256-LNBfYK/w+tlEUWLBW17QWGvj8zYP/kcgxZATBEoILlU=",
+        "ref": "refs/heads/main",
+        "rev": "313e58db90b27478aa11a4350061e62c37936948",
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/chimerautils-nix"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/chimerautils-nix"
+      }
+    },
     "community-modules": {
       "locked": {
         "lastModified": 1797848270,
@@ -167,6 +188,7 @@
     "root": {
       "inputs": {
         "cedarlogic": "cedarlogic",
+        "chimerautils": "chimerautils",
         "community-modules": "community-modules",
         "davinci": "davinci",
         "harmonix": "harmonix",

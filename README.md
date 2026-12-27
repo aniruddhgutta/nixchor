@@ -26,7 +26,7 @@ sticks to the original idea of user friendly, functional and clean dotfiles.
 | --------- | ------------------------------------------------------- |
 | init      | sinit + perp                                            |
 | boot      | limine (opt: secure-boot)                               |
-| coreutils | busybox                                                 |
+| coreutils | chimerautils                                            |
 | network   | iwd (opt: dhcpcd)                                       |
 | cron      | opt: cron                                               |
 | logger    | sysklod                                                 |
@@ -110,6 +110,6 @@ Some experiments I haven't gotten to yet:
 - [x] flesh out `mdevd + seatd` stack for `nixey`
 - [x] try out `keventd` and `gardendevd`
 - [x] restructure repo to allow for drop-in config switches
-- [ ] flesh out `chimerautils` to replace `busybox`
+- [x] flesh out `chimerautils` to replace `busybox`
 - [ ] add a river config aiming to be super minimal
 - [ ] switch from `docker` to `podman`

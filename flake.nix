@@ -15,6 +15,12 @@
     harmonix.url = "github:harmonix-community/harmonix";
     community-modules.url = "github:harmonix-community/community-modules";
 
+    # chimerautils
+    chimerautils = {
+      url = "git+https://tangled.org/oceanicc.tngl.sh/chimerautils-nix?shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # helix (fork)
     helix-fork = {
       url = "git+https://tangled.org/oceanicc.tngl.sh/helix?ref=custom&shallow=1";

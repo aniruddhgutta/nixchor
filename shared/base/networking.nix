@@ -1,7 +1,6 @@
 {
-  modules,
-  community,
   config,
+  modules,
   lib,
   ...
 }:
