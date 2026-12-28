@@ -40,7 +40,7 @@ sticks to the original idea of user friendly, functional and clean dotfiles.
 > be configured with the following specialArg in flake.nix (mkHost):
 > `providers.services = <service manager` and `providers.init = <init>`
 >
-> Defaults: `init` and `perp`
+> Defaults: `sinit` and `perp`
 
 ---
 
