@@ -8,6 +8,7 @@
 
 {
   imports = with modules; [
+    dconf
     udisks2
     gvfs
   ];
@@ -29,6 +30,9 @@
     gvfs.enable = true;
     udisks2.enable = true;
   };
+
+  # enable dconf
+  programs.dconf.enable = true;
 
   # fix udisks2.conf not existing
   services.udisks2.settings.udisks2.modules = lib.mkForce "*";
