@@ -14,10 +14,14 @@
 
   # install packages
   environment.systemPackages = with pkgs; [
-    nautilus
-    # sushi
+    # thumbnails
     ffmpegthumbnailer
     libheif.out
+
+    # file managers
+    pcmanfm
+    # nautilus
+    # sushi
   ];
 
   # enable required services

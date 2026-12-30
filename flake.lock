@@ -185,6 +185,27 @@
         "type": "github"
       }
     },
+    "pcmanfm": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798620366,
+        "narHash": "sha256-jRJNLIdo5mRq5rgGprB4hLsgmtpWo8h7eDJ/OMzNAZA=",
+        "ref": "refs/heads/main",
+        "rev": "d48b4e748bb3366496bdff48bb7499f84163e25a",
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/pcmanfm"
+      },
+      "original": {
+        "shallow": true,
+        "type": "git",
+        "url": "https://tangled.org/oceanicc.tngl.sh/pcmanfm"
+      }
+    },
     "root": {
       "inputs": {
         "cedarlogic": "cedarlogic",
@@ -195,7 +216,8 @@
         "helium": "helium",
         "helix-fork": "helix-fork",
         "nix-index-database": "nix-index-database",
-        "nixpkgs": "nixpkgs"
+        "nixpkgs": "nixpkgs",
+        "pcmanfm": "pcmanfm"
       }
     }
   },

@@ -13,6 +13,7 @@ inputs: with inputs; [
   davinci.overlays.default
   cedarlogic.overlays.default
 
-  # replaces helix with custom fork
+  # replaces packages with custom forks
   helix-fork.overlays.default
+  pcmanfm.overlays.default
 ]

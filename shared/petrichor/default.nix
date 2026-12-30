@@ -7,7 +7,7 @@
     ./packages.nix
     ./services.nix
 
-    ../nautilus.nix
+    ../filemanager.nix
     ../graphical/niri.nix
   ];
 }

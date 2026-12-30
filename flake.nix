@@ -21,6 +21,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # pcmanfm (fork)
+    pcmanfm = {
+      url = "git+https://tangled.org/oceanicc.tngl.sh/pcmanfm?shallow=1";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # helix (fork)
     helix-fork = {
       url = "git+https://tangled.org/oceanicc.tngl.sh/helix?ref=custom&shallow=1";
