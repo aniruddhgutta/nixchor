@@ -35,7 +35,7 @@
 
     # helium (prebuilt)
     helium = {
-      url = "git+https://tangled.org/oceanicc.tngl.sh/helium-nix?shallow=1";
+      url = "github:aniruddhgutta/helium-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

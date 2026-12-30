@@ -7,11 +7,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797743974,
-        "narHash": "sha256-XVDKPJ+crFdBWvEuUvHdRfDpnm6lZt/w48QRNLzHVTA=",
+        "lastModified": 1798570593,
+        "narHash": "sha256-OUJXKx+AhXKf/kAPkl2S8NWn8tsKiXL8vIDwZ6Shqac=",
         "owner": "leviholliday",
         "repo": "CedarLogic",
-        "rev": "8fb9871ae610fa19500794045bd952f839294f6f",
+        "rev": "1917db33c9f8f649766122668288d0a563ee94ee",
         "type": "github"
       },
       "original": {
@@ -80,11 +80,11 @@
     },
     "harmonix": {
       "locked": {
-        "lastModified": 1798304845,
-        "narHash": "sha256-f0765SdXaPm/IeYBLByxfAwuApJ8BMAVhZBqJ9AAgCo=",
+        "lastModified": 1798582610,
+        "narHash": "sha256-4O5Oa9JqDUqnfHxLS9jdzorJ9F1i3iyZxsvU/H2UmX0=",
         "owner": "harmonix-community",
         "repo": "harmonix",
-        "rev": "1e0ffbd8a9ec6921c079e7d33f678a449cb158d3",
+        "rev": "bd0e863956e8f4b4ac2e0a9c9131748b9d634bba",
         "type": "github"
       },
       "original": {
@@ -102,16 +102,15 @@
       "locked": {
         "lastModified": 1797595653,
         "narHash": "sha256-+gCKb+/jxIVg8Fu15EhX9xe7e3/EdUplp9HH9lch6Hg=",
-        "ref": "refs/heads/main",
+        "owner": "aniruddhgutta",
+        "repo": "helium-nix",
         "rev": "45fbd95c8ed9247f4ddc62f978f0774642b13365",
-        "shallow": true,
-        "type": "git",
-        "url": "https://tangled.org/oceanicc.tngl.sh/helium-nix"
+        "type": "github"
       },
       "original": {
-        "shallow": true,
-        "type": "git",
-        "url": "https://tangled.org/oceanicc.tngl.sh/helium-nix"
+        "owner": "aniruddhgutta",
+        "repo": "helium-nix",
+        "type": "github"
       }
     },
     "helix-fork": {
@@ -143,11 +142,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797756384,
-        "narHash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A=",
+        "lastModified": 1798363846,
+        "narHash": "sha256-m4/Px/hEb88eB3JI6fzZzzCkZIYVeFSjzyUIBO4HjLU=",
         "owner": "nix-community",
         "repo": "nix-index-database",
-        "rev": "4894db370ace3c3b695b176365a012301beff053",
+        "rev": "ba314c10f17fbbf1c07e3138c057b65af9d373cb",
         "type": "github"
       },
       "original": {
@@ -158,11 +157,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-vaHcLEvJYSWZxA8JACbMyoInlrige/XJbC8mJBsitds=",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "lastModified": 1798465808,
+        "narHash": "sha256-R8a1KR9nCLLKNBob20JM3KihzL5r6rT0UgBOqxfIKhw=",
+        "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143916.23bf3288d87f/nixexprs.tar.zst"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1153835.c4761e97a7a1/nixexprs.tar.zst"
       },
       "original": {
         "type": "tarball",
