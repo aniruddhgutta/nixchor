@@ -24,7 +24,7 @@ sticks to the original idea of user friendly, functional and clean dotfiles.
 
 | nixchor   | utils                                                   |
 | --------- | ------------------------------------------------------- |
-| init      | sinit + perp                                            |
+| init      | dinit                                                   |
 | boot      | limine (opt: secure-boot)                               |
 | coreutils | chimerautils                                            |
 | network   | iwd (opt: dhcpcd)                                       |
@@ -32,8 +32,7 @@ sticks to the original idea of user friendly, functional and clean dotfiles.
 | logger    | sysklod                                                 |
 | session   | seatd                                                   |
 | device    | mdevd                                                   |
-| greeter   | tuigreet                                                |
-| container | docker (WIP)                                            |
+| container | docker                                                  |
 
 > [!NOTE]
 > Init and service manager options are defined in `base/providers.nix` and can
