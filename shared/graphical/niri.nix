@@ -13,6 +13,7 @@
   ]
   ++ (with modules; [
     niri
+    seatd
     xwayland-satellite
   ]);
 
