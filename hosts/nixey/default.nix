@@ -10,9 +10,10 @@
     ./hardware-configuration.nix
     ./packages.nix
     ./kernel
-
-    modules.zzz
-  ];
+  ] ++ (with modules; [
+    zram-swap
+    zzz
+  ]);
 
   # silent boot to desktop
   boot.kernelParams = [ "quiet" "loglevel=0" "vt.global_cursor_default=0" "console=tty12" ];
@@ -25,6 +26,9 @@
 
   # password-less power-management
   nopasswd = [ [ "poweroff" ] [ "reboot" ] [ "zzz" ] [ "ZZZ" ] ];
+
+  # enable zram-swap
+  services.zram-swap.enable = true;
 
   # TODO: disable services from starting on boot (tailscale, bluetoothd)
   # enable services
