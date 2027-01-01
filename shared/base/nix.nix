@@ -1,14 +1,13 @@
 {
   modules,
-  community,
   inputs,
   ...
 }:
 
 {
-  imports = [
-    modules.nix-daemon
-    community.nh
+  imports = with modules; [
+    nix-daemon
+    nh
   ];
   # note: no benefits to using lix as of now
 
