@@ -25,7 +25,10 @@
   providers.resumeAndSuspend.backend = "zzz";
 
   # password-less power-management
-  nopasswd = [ [ "poweroff" ] [ "reboot" ] [ "zzz" ] [ "ZZZ" ] ];
+  nopasswd = [
+    [ "poweroff" ] [ "reboot" ] [ "zzz" ] [ "ZZZ" ]
+    [ "tee" "/sys/bus/platform/devices/VPC2004:00/conservation_mode" ]
+  ];
 
   # enable zram-swap
   services.zram-swap = {
