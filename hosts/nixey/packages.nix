@@ -18,7 +18,10 @@
     obs-studio
     # davinci-resolve-studio
     photocraft
+
+    # school
     cedarlogic
+    simulide
 
     # misc apps
     helium
