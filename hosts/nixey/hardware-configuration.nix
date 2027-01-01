@@ -31,6 +31,12 @@ in
       options = [ "fmask=0022" "dmask=0022" ];
     };
 
+    "/tmp" = {
+      device = "tmpfs";
+      fsType = "tmpfs";
+      options = [ "mode=1777" "nosuid" "nodev" "size=8G" ];
+    };
+
     "/media/windows" = {
       device = "PARTUUID=3d14fb15-db9e-4ce6-9e4a-b598eeb35ef9";
       fsType = "ntfs3";
