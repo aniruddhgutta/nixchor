@@ -28,7 +28,10 @@
   nopasswd = [ [ "poweroff" ] [ "reboot" ] [ "zzz" ] [ "ZZZ" ] ];
 
   # enable zram-swap
-  services.zram-swap.enable = true;
+  services.zram-swap = {
+    enable = true;
+    algorithm = "lz4";
+  };
 
   # TODO: disable services from starting on boot (tailscale, bluetoothd)
   # enable services

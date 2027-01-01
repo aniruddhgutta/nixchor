@@ -58,6 +58,9 @@
   # enable sysklogd
   services.sysklogd.enable = true;
 
+  # disable shellcheck
+  programs.sh.check = false;
+
   # reboot/poweroff without password
   nopasswd = map (m: [ "initctl" m ]) [ "poweroff" "reboot" "halt" ];
 }
