@@ -43,11 +43,24 @@
     rmpc
 
     # default apps
+    nautilus
     nwg-look
     swayimg
     (pkgs.zathura.override {
       plugins = [ pkgs.zathuraPkgs.zathura_pdf_poppler ];
     })
+  ];
 
+  # install font packages
+  fonts.packages = with pkgs; [
+    # defaults
+    atkinson-hyperlegible-next
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-color-emoji
+
+    # monospace
+    iosevka-slim
+    nerd-fonts.symbols-only
   ];
 }

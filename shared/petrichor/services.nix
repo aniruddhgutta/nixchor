@@ -28,10 +28,7 @@ in
 
     # volume osd
     mon-vol = svc "${config.users.users.vye.home}/.local/scripts/mon-vol" // {
-      requires = [
-        "pipewire-pulse"
-        "wireplumber"
-      ];
+      requires = [ "pipewire-pulse" "wireplumber" ];
     };
   };
 }

@@ -1,13 +1,12 @@
-{ ... }:
-
 {
   # wires up configs required for petrichor
   imports = [
-    ./fonts.nix
+    ../graphical
+
     ./packages.nix
     ./services.nix
-
-    ../filemanager.nix
-    ../graphical/niri.nix
   ];
+
+  # enable niri
+  niri.enable = true;
 }

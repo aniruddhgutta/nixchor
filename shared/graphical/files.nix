@@ -8,31 +8,27 @@
 
 {
   imports = with modules; [
-    dconf
     udisks2
     gvfs
   ];
 
-  # install packages
+  # install thumbnailers and aft
   environment.systemPackages = with pkgs; [
-    # thumbnails
     ffmpegthumbnailer
     libheif.out
-
-    # file managers
-    pcmanfm
-    # nautilus
-    # sushi
+    android-file-transfer
   ];
 
-  # enable required services
+  # enable gvfs and udisks2
   services = {
     gvfs.enable = true;
     udisks2.enable = true;
   };
 
-  # enable dconf
-  programs.dconf.enable = true;
+  # add hotplug rule for aft
+  services.mdevd.hotplugRules = lib.mkBefore ''
+    SUBSYSTEM=usb;DEVTYPE=usb_device;.* root:users 0660
+  '';
 
   # fix udisks2.conf not existing
   services.udisks2.settings.udisks2.modules = lib.mkForce "*";
