@@ -8,12 +8,11 @@ inputs: with inputs; [
 
   # adds packages from overlays to systemPackages
   nix-index-database.overlays.nix-index
-  chimerautils.overlays.default
   helium.overlays.default
-  davinci.overlays.default
   cedarlogic.overlays.default
 
   # replaces packages with custom forks
+  davinci.overlays.default
   helix-fork.overlays.default
   pcmanfm.overlays.default
 ]

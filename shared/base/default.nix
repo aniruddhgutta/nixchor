@@ -32,10 +32,10 @@
   # set timezone
   time.timeZone = lib.mkDefault "Asia/Kolkata";
 
-  # use chimerautils for coreutils
-  programs.coreutils.package = pkgs.chimera-userland;
+  # use busybox for coreutils
+  programs.coreutils.package = pkgs.busybox;
 
-  # enable agetty
+  # enable agetty with autologin
   services.getty = {
     enable = true;
     ttys = [ "tty1" "tty2" "tty3" "tty4" ];
